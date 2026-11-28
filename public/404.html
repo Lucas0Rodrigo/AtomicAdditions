@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages serves this file for unknown paths such as /<repo>/admin or /<repo>/changelog/<slug>.
+      // The app uses hash routing, so translate the path into a hash route.
+      (function () {
+        var p = location.pathname
+        var m = p.match(/^(.*?\/)((?:admin|changelog|report)(?:\/.*)?)$/)
+        var base = m ? m[1] : p.replace(/[^/]*$/, '')
+        location.replace(base + '#/' + (m ? m[2] : ''))
+      })()
+    </script>
+  </head>
+  <body><noscript><a href="./">Go to the Atomic Additions home page</a></noscript></body>
+</html>

@@ -1,0 +1,16 @@
+# Minimal Supabase CLI config. Run `supabase link --project-ref <ref>` once.
+project_id = "atomic-additions"
+
+# These endpoints are public by design (visitors have no account). They are
+# protected by Cloudflare Turnstile, HMAC-signed tickets, validation and
+# rate limiting instead of a user JWT. This also keeps them compatible with
+# the newer non-JWT "publishable" API keys.
+[functions.submission-prepare]
+verify_jwt = false
+
+[functions.submission-submit]
+verify_jwt = false
+
+# Protected by its own bearer secret (CLEANUP_SECRET).
+[functions.cleanup-orphans]
+verify_jwt = false
