@@ -8,6 +8,7 @@ import { ErrorState, Spinner } from '@/components/ui/States'
 import { useToast } from '@/components/ui/Toast'
 import { siteConfig } from '@/config/site'
 import { formatBytes, formatDateTime } from '@/lib/format'
+import { mailtoHref } from '@/lib/email'
 import { BUG_STATUS_LABELS, SUGGESTION_STATUS_LABELS } from '@/lib/labels'
 import { navigate } from '@/lib/router'
 import { errorMessage } from '@/lib/supabase'
@@ -52,6 +53,7 @@ export function SubmissionDetail({ kind, id }: { kind: SubmissionKind; id: strin
   const dirty = status !== row.status || notes !== row.admin_notes
   const bug = row as BugReport
   const sug = row as Suggestion
+  const emailLink = row.contact_email ? mailtoHref(row.contact_email) : null
 
   async function save() {
     setSaving(true)
@@ -176,7 +178,7 @@ export function SubmissionDetail({ kind, id }: { kind: SubmissionKind; id: strin
                 ) : (
                   <div><dt className={dt}>Category</dt><dd className={dd}>{sug.category}</dd></div>
                 )}
-                <div><dt className={dt}>Email</dt><dd className={dd}>{row.contact_email ? <a className="text-accent hover:underline" href={`mailto:${row.contact_email}`}>{row.contact_email}</a> : <span className="text-fg-faint">Not provided</span>}</dd></div>
+                <div><dt className={dt}>Email</dt><dd className={dd}>{row.contact_email ? emailLink ? <a className="text-accent hover:underline" href={emailLink}>{row.contact_email}</a> : <span>{row.contact_email}</span> : <span className="text-fg-faint">Not provided</span>}</dd></div>
                 <div><dt className={dt}>GitHub</dt><dd className={dd}>{row.github_username ? <a className="text-accent hover:underline" href={`https://github.com/${row.github_username}`} target="_blank" rel="noopener noreferrer">@{row.github_username}</a> : <span className="text-fg-faint">Not provided</span>}</dd></div>
               </dl>
 
