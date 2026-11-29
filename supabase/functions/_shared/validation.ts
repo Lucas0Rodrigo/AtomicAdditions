@@ -1,4 +1,5 @@
 import { ALLOWED_FILES, BUG_LOADERS, MAX_FILE_BYTES, MAX_FILES, MAX_TOTAL_BYTES, SUGGESTION_CATEGORIES } from './limits.ts'
+import { isValidContactEmail } from '../../../src/lib/email.ts'
 
 /** Normalizes text: NFC, strips control characters (keeps \n and \t), trims. */
 export function clean(value: unknown, max: number): string {
@@ -7,7 +8,6 @@ export function clean(value: unknown, max: number): string {
   return value.normalize('NFC').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/\r\n?/g, '\n').trim().slice(0, max)
 }
 
-const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
 const GITHUB_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/
 
 export interface FieldErrors {
@@ -21,7 +21,7 @@ function countUrls(text: string): number {
 function contact(raw: Record<string, unknown>, errors: FieldErrors) {
   const email = clean(raw.contactEmail, 254)
   let github = clean(raw.githubUsername, 60).replace(/^@/, '')
-  if (email && !EMAIL_RE.test(email)) errors.contactEmail = 'Enter a valid email address.'
+  if (email && !isValidContactEmail(email)) errors.contactEmail = 'Enter a valid email address.'
   if (github && !GITHUB_RE.test(github)) errors.githubUsername = 'Enter a valid GitHub username.'
   if (errors.githubUsername) github = ''
   return { contact_email: email, github_username: github }
