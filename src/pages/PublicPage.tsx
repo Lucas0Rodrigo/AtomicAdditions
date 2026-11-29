@@ -5,7 +5,6 @@ import { Footer } from '@/components/site/Footer'
 import { Hero } from '@/components/site/Hero'
 import { Navbar } from '@/components/site/Navbar'
 import { ReportSection } from '@/components/site/ReportSection'
-import { TrailerDialog } from '@/components/site/TrailerDialog'
 import { siteConfig } from '@/config/site'
 import { navigate, parseHash, prefersReducedMotion } from '@/lib/router'
 import { isSupabaseConfigured } from '@/lib/supabase'
@@ -21,7 +20,6 @@ function scrollToSection() {
 
 export default function PublicPage() {
   const [trailerUrl, setTrailerUrl] = useState(siteConfig.trailerUrl)
-  const [trailerOpen, setTrailerOpen] = useState(false)
   const [showTop, setShowTop] = useState(false)
 
   useEffect(() => {
@@ -50,12 +48,11 @@ export default function PublicPage() {
       </a>
       <Navbar />
       <main>
-        <Hero trailerUrl={trailerUrl} onTrailer={() => setTrailerOpen(true)} />
+        <Hero trailerUrl={trailerUrl} />
         <Changelog />
         <ReportSection />
       </main>
       <Footer />
-      <TrailerDialog open={trailerOpen} onClose={() => setTrailerOpen(false)} url={trailerUrl} />
 
       {showTop && (
         <button

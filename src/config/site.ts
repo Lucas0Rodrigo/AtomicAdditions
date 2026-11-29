@@ -15,6 +15,7 @@ export const siteConfig = {
   description: 'An expansion for Mekanism focused on atomic transmutation and advanced ore processing.',
 
   logo: asset('brand/logo.webp'),
+  logoHero: asset('brand/logo-hero.webp'),
   logoNav: asset('brand/logo-nav.webp'),
   badge: asset('brand/badge.webp'),
   heroImage: asset('media/amr-idle.webp'),
@@ -40,7 +41,7 @@ export const siteConfig = {
   // Suggestions shown in the form; users can still type another value.
   minecraftVersions: ['1.21.1', '1.20.1'],
   modVersions: ['1.1.0', '1.0.1', '1.0.0'],
-  modLoaders: ['Forge', 'NeoForge', 'Fabric', 'Other'] as const,
+  modLoaders: ['Forge', 'NeoForge'] as const,
   suggestionCategories: ['Material', 'Reaction', 'Machine', 'Gameplay', 'Balancing', 'Quality of life', 'Other'] as const,
 
   // Keep in sync with supabase/functions/_shared/limits.ts and migration 0003.

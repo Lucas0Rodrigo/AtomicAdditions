@@ -9,7 +9,7 @@ import { newStep, StepsEditor, type Step } from './StepsEditor'
 import { SubmissionSuccess } from './SubmissionSuccess'
 import { ContactFields, HoneyPot, REQUIRED_NOTE, validateContact } from './formParts'
 
-const initial = { title: '', minecraftVersion: '', modVersion: '', modLoader: '', otherLoader: '', description: '', contactEmail: '', githubUsername: '' }
+const initial = { title: '', minecraftVersion: '', modVersion: '', modLoader: '', description: '', contactEmail: '', githubUsername: '' }
 const freshSteps = () => [newStep(), newStep(), newStep()]
 
 export function BugReportForm() {
@@ -32,7 +32,6 @@ export function BugReportForm() {
     if (!v.minecraftVersion.trim()) e.minecraftVersion = 'Tell us the Minecraft version.'
     if (!v.modVersion.trim()) e.modVersion = 'Tell us the Atomic Additions version.'
     if (!v.modLoader) e.modLoader = 'Choose a mod loader.'
-    if (v.modLoader === 'Other' && !v.otherLoader.trim()) e.otherLoader = 'Specify the mod loader.'
     if (v.description.trim().length < 10) e.description = 'Describe what happened (at least a sentence).'
     if (steps.every((s) => !s.text.trim())) e.steps = 'Add at least one step to reproduce the issue.'
     return { ...e, ...validateContact(v.contactEmail, v.githubUsername) }
@@ -95,15 +94,10 @@ export function BugReportForm() {
 
           <Field id="bug-loader" label="Mod loader" required error={errors.modLoader}>
             <select {...fieldProps('bug-loader', errors.modLoader, false, true)} className="input" value={v.modLoader} onChange={set('modLoader')} disabled={flow.busy}>
-              <option value="" disabled>Forge / NeoForge / Fabric / Other</option>
+              <option value="" disabled>Forge / NeoForge</option>
               {siteConfig.modLoaders.map((l) => <option key={l} value={l}>{l}</option>)}
             </select>
           </Field>
-          {v.modLoader === 'Other' && (
-            <Field id="bug-other-loader" label="Which loader?" required error={errors.otherLoader}>
-              <input {...fieldProps('bug-other-loader', errors.otherLoader, false, true)} className="input" maxLength={60} value={v.otherLoader} onChange={set('otherLoader')} placeholder="e.g. Quilt" disabled={flow.busy} autoComplete="off" />
-            </Field>
-          )}
 
           <Field id="bug-desc" label="What happened?" required error={errors.description} hint="Include what you were doing, what you expected to happen, and what actually happened.">
             <textarea {...fieldProps('bug-desc', errors.description, true, true)} className="input" rows={5} maxLength={5000} value={v.description} onChange={set('description')} placeholder="Describe the issue, what you expected, and what happened instead." disabled={flow.busy} />

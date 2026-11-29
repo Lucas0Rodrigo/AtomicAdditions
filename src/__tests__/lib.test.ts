@@ -79,9 +79,11 @@ describe('server-side validation (Edge Functions)', () => {
     expect(validateSuggestion({ title: 'Idea', category: 'Machine', description: 'A long enough description.', contactEmail: injected }).errors.contactEmail).toBeTruthy()
     expect(validateBug({ ...okBug, contactEmail: 'lucas+report@example.com' }).errors.contactEmail).toBeUndefined()
   })
-  it('requires the loader name when "Other"', () => {
-    expect(validateBug({ ...okBug, modLoader: 'Other' }).errors.otherLoader).toBeTruthy()
-    expect(validateBug({ ...okBug, modLoader: 'Other', otherLoader: 'Quilt' }).errors).toEqual({})
+  it('accepts only Forge and NeoForge as mod loader', () => {
+    expect(validateBug({ ...okBug, modLoader: 'Forge' }).errors.modLoader).toBeUndefined()
+    expect(validateBug({ ...okBug, modLoader: 'NeoForge' }).errors.modLoader).toBeUndefined()
+    expect(validateBug({ ...okBug, modLoader: 'Fabric' }).errors.modLoader).toBeTruthy()
+    expect(validateBug({ ...okBug, modLoader: 'Other' }).errors.modLoader).toBeTruthy()
   })
   it('flags link spam', () => {
     const spam = Array.from({ length: 6 }, (_, i) => `https://spam${i}.example`).join(' ')

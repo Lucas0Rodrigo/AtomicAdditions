@@ -1,13 +1,75 @@
-import { ChevronDown, Play } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronDown, Volume2, VolumeX } from 'lucide-react'
 import { siteConfig } from '@/config/site'
 import { navigate } from '@/lib/router'
+import { parseVideoUrl } from '@/lib/video'
 
-export function Hero({ trailerUrl, onTrailer }: { trailerUrl: string; onTrailer: () => void }) {
+/** The trailer plays behind the hero only on wide screens and for visitors who have not asked for less motion. */
+function useAutoplayTrailer() {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return
+    const wide = window.matchMedia('(min-width: 768px)')
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setOn(wide.matches && !calm.matches)
+    update()
+    wide.addEventListener('change', update)
+    calm.addEventListener('change', update)
+    return () => {
+      wide.removeEventListener('change', update)
+      calm.removeEventListener('change', update)
+    }
+  }, [])
+  return on
+}
+
+const YT_ORIGIN = 'https://www.youtube-nocookie.com'
+// Sizes a 16:9 iframe so it always covers the hero, like object-fit: cover.
+const cover = 'pointer-events-none absolute left-1/2 top-1/2 h-[max(100%,56.25vw)] w-[max(100%,177.78vh)] -translate-x-1/2 -translate-y-1/2 border-0'
+
+export function Hero({ trailerUrl }: { trailerUrl: string }) {
+  const src = parseVideoUrl(trailerUrl)
+  const showTrailer = useAutoplayTrailer() && !!src && src.kind !== 'link'
+  const [muted, setMuted] = useState(true)
+  const frame = useRef<HTMLIFrameElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
+  const canToggleSound = showTrailer && (src?.kind === 'youtube' || src?.kind === 'file')
+
+  function toggleSound() {
+    const next = !muted
+    setMuted(next)
+    if (video.current) video.current.muted = next
+    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: next ? 'mute' : 'unMute', args: [] }), YT_ORIGIN)
+  }
+
   return (
     <section id="overview" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
-      {/* backdrop: the AMR in-game, darkened, with a faint lab-graph grid */}
+      {/* backdrop: the reactor image (always, and the only layer on phones), with the trailer playing over it on desktop */}
       <div className="absolute inset-0 -z-10" aria-hidden>
         <img src={siteConfig.heroImage} alt="" className="hero-backdrop h-full w-full object-cover opacity-50" />
+        {showTrailer && src?.kind === 'youtube' && (
+          <iframe
+            ref={frame}
+            className={cover}
+            title="Atomic Additions trailer"
+            tabIndex={-1}
+            src={`${YT_ORIGIN}/embed/${src.id}?autoplay=1&mute=1&loop=1&playlist=${src.id}&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1`}
+            allow="autoplay; encrypted-media"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        )}
+        {showTrailer && src?.kind === 'vimeo' && (
+          <iframe
+            className={cover}
+            title="Atomic Additions trailer"
+            tabIndex={-1}
+            src={`https://player.vimeo.com/video/${src.id}?background=1&autoplay=1&muted=1&loop=1`}
+            allow="autoplay"
+          />
+        )}
+        {showTrailer && src?.kind === 'file' && (
+          <video ref={video} className="absolute inset-0 h-full w-full object-cover" src={src.url} autoPlay muted loop playsInline preload="auto" tabIndex={-1} />
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-ink-950/95 via-ink-950/35 to-ink-950" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_42%,transparent,#090b0d_100%)]" />
         <div
@@ -27,39 +89,42 @@ export function Hero({ trailerUrl, onTrailer }: { trailerUrl: string; onTrailer:
         </p>
 
         <img
-          src={siteConfig.logo}
+          src={siteConfig.logoHero}
           alt="Atomic Additions"
           width={1100}
-          height={468}
-          className="hero-step mt-6 w-[min(86vw,540px)]"
+          height={404}
+          className="hero-step mt-6 w-[min(90vw,560px)]"
           style={{ animationDelay: '0.7s' }}
         />
 
         <h1 className="hero-step mt-9 max-w-3xl text-balance font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-fg sm:text-5xl" style={{ animationDelay: '0.9s' }}>
           Expanding the possibilities of Minecraft technology.
         </h1>
+      </div>
 
-        <div className="hero-step mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-4" style={{ animationDelay: '1.05s' }}>
-          <button type="button" onClick={onTrailer} className="group inline-flex items-center gap-3 rounded-full py-1 pr-2 text-left">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-fg text-ink-950 transition-transform group-hover:scale-105">
-              <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden />
-            </span>
-            <span className="text-base font-medium text-fg">Official trailer</span>
-            {!trailerUrl && <span className="rounded bg-ink-700 px-2 py-1 text-xs text-fg-dim">Coming soon</span>}
-          </button>
+      <div className="mx-auto flex w-full max-w-page items-center justify-between gap-4 px-5 pb-7 text-sm sm:px-8">
+        <span className="text-fg-faint">Atomic Additions</span>
+        <div className="flex items-center gap-5">
+          {canToggleSound && (
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={!muted}
+              className="inline-flex items-center gap-2 text-fg-dim transition-colors hover:text-fg"
+            >
+              {muted ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
+              {muted ? 'Sound off' : 'Sound on'}
+            </button>
+          )}
           <a
             href="#/changelog"
             onClick={(e) => { e.preventDefault(); navigate('#/changelog') }}
-            className="btn btn-secondary px-5 py-3"
+            className="inline-flex items-center gap-1.5 text-fg transition-colors hover:text-accent"
           >
             Explore the changelog
             <ChevronDown className="h-4 w-4" aria-hidden />
           </a>
         </div>
-      </div>
-
-      <div className="mx-auto w-full max-w-page px-5 pb-7 text-center text-sm text-fg-faint sm:px-8 sm:text-left">
-        An independent experiment. Built for curious minds.
       </div>
     </section>
   )

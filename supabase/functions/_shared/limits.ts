@@ -25,5 +25,5 @@ export const ALLOWED_FILES: Record<string, string[]> = {
   webp: ['image/webp'],
 }
 
-export const BUG_LOADERS = ['Forge', 'NeoForge', 'Fabric', 'Other']
+export const BUG_LOADERS = ['Forge', 'NeoForge']
 export const SUGGESTION_CATEGORIES = ['Material', 'Reaction', 'Machine', 'Gameplay', 'Balancing', 'Quality of life', 'Other']

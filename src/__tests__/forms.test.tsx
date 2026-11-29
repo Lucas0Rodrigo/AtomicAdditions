@@ -30,6 +30,7 @@ vi.mock('@/services/submissions', async (orig) => {
 })
 
 import { BugReportForm } from '@/components/site/BugReportForm'
+import { ReportSection } from '@/components/site/ReportSection'
 import { SuggestionForm } from '@/components/site/SuggestionForm'
 import { SubmissionError } from '@/services/submissions'
 import { ToastProvider } from '@/components/ui/Toast'
@@ -69,14 +70,10 @@ describe('BugReportForm', () => {
     expect(prepareUploads).not.toHaveBeenCalled()
   })
 
-  it('asks which loader when "Other" is selected', async () => {
-    const user = ue()
+  it('offers only Forge and NeoForge as mod loader', () => {
     r(<BugReportForm />)
-    expect(screen.queryByLabelText(/which loader/i)).toBeNull()
-    await user.selectOptions(screen.getByLabelText(/mod loader/i), 'Other')
-    expect(screen.getByLabelText(/which loader/i)).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: 'Submit a report' }))
-    expect(await screen.findByText('Specify the mod loader.')).toBeTruthy()
+    const select = screen.getByLabelText(/mod loader/i) as HTMLSelectElement
+    expect([...select.options].filter((o) => !o.disabled).map((o) => o.textContent)).toEqual(['Forge', 'NeoForge'])
   })
 
   it('adds, removes and reorders reproduction steps', async () => {
@@ -187,5 +184,18 @@ describe('SuggestionForm', () => {
     r(<SuggestionForm />)
     const select = screen.getByLabelText(/^category/i) as HTMLSelectElement
     expect([...select.options].map((o) => o.textContent)).toEqual(['Choose a category', 'Material', 'Reaction', 'Machine', 'Gameplay', 'Balancing', 'Quality of life', 'Other'])
+  })
+})
+
+describe('ReportSection', () => {
+  it('shows one form at a time and lets the visitor switch', async () => {
+    const user = ue()
+    r(<ReportSection />)
+    expect(screen.getByRole('tab', { name: 'Report a bug', selected: true })).toBeTruthy()
+    expect(screen.getByText('Found a bug?')).toBeTruthy()
+    expect(screen.queryByText('Have an idea?')).toBeNull()
+    await user.click(screen.getByRole('tab', { name: 'Suggest an idea' }))
+    expect(screen.getByText('Have an idea?')).toBeTruthy()
+    expect(screen.queryByText('Found a bug?')).toBeNull()
   })
 })

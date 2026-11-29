@@ -14,8 +14,8 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <img src={siteConfig.badge} alt="" width={56} height={56} className="h-14 w-14 rounded-md" loading="lazy" />
             <div>
-              <p className="font-display text-2xl font-semibold leading-none">Built for curious minds.</p>
-              <p className="mt-1.5 text-sm text-fg-dim">Chemistry, technology and new possibilities for Minecraft.</p>
+              <p className="font-display text-2xl font-semibold leading-none">Atomic Additions</p>
+              <p className="mt-1.5 text-sm text-fg-dim">New possibilities for the world of machines in Minecraft.</p>
             </div>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-2 text-[15px]">
