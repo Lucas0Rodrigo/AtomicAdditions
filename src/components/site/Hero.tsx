@@ -53,6 +53,10 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
   const kind = src?.kind
   const [playing, setPlaying] = useState(false)
   const heardPlayer = useRef(false)
+  const command = (func: string, args: unknown[] = []) =>
+    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), YT_ORIGIN)
+  const listen = () =>
+    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT_ORIGIN)
   useEffect(() => {
     if (!showTrailer || kind !== 'youtube') { setPlaying(false); return }
     heardPlayer.current = false
@@ -60,14 +64,22 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
       if (e.origin !== YT_ORIGIN || e.source !== frame.current?.contentWindow || typeof e.data !== 'string') return
       try {
         const d = JSON.parse(e.data)
-        const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? d.info?.playerState : undefined
-        if (typeof state === 'number') { heardPlayer.current = true; setPlaying(state === 1) }
+        const state =
+          d.event === 'onStateChange' ? d.info
+          : d.event === 'infoDelivery' ? d.info?.playerState
+          : d.event === 'initialDelivery' ? d.info?.playerState
+          : undefined
+        if (typeof state !== 'number') return
+        heardPlayer.current = true
+        setPlaying(state === 1)
+        // Loop without a playlist (a playlist makes YouTube show previous/next buttons): restart when it ends.
+        if (state === 0) { command('seekTo', [0, true]); command('playVideo') }
       } catch { /* not a player message */ }
     }
     window.addEventListener('message', onMessage)
-    // If the player never reports its state, show it anyway rather than leave the hero without a trailer.
-    const fallback = window.setTimeout(() => { if (!heardPlayer.current) setPlaying(true) }, 10000)
-    return () => { window.removeEventListener('message', onMessage); window.clearTimeout(fallback) }
+    // The player may not be ready when the iframe loads, so keep asking for updates until it answers.
+    const retry = window.setInterval(() => { if (heardPlayer.current) window.clearInterval(retry); else listen() }, 500)
+    return () => { window.removeEventListener('message', onMessage); window.clearInterval(retry) }
   }, [showTrailer, kind])
   const canToggleSound = showTrailer && (src?.kind === 'youtube' || src?.kind === 'file')
 
@@ -75,7 +87,7 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
     const next = !muted
     setMuted(next)
     if (video.current) video.current.muted = next
-    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: next ? 'mute' : 'unMute', args: [] }), YT_ORIGIN)
+    command(next ? 'mute' : 'unMute')
   }
 
   return (
@@ -90,8 +102,8 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
             style={{ ...playerStyle(YT_OVERSCAN), opacity: playing ? 1 : 0 }}
             title="Atomic Additions trailer"
             tabIndex={-1}
-            onLoad={() => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT_ORIGIN)}
-            src={`${YT_ORIGIN}/embed/${src.id}?origin=${encodeURIComponent(window.location.origin)}&autoplay=1&mute=1&loop=1&playlist=${src.id}&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1`}
+            onLoad={listen}
+            src={`${YT_ORIGIN}/embed/${src.id}?origin=${encodeURIComponent(window.location.origin)}&autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1`}
             allow="autoplay; encrypted-media"
             referrerPolicy="strict-origin-when-cross-origin"
           />
