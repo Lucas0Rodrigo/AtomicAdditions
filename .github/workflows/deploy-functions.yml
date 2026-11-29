@@ -40,7 +40,7 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.4.0   # pinned: avoids the unauthenticated GitHub API lookup (rate limit) of "latest"
 
       - name: Deploy functions
         env:
