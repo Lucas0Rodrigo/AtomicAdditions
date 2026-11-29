@@ -13,7 +13,7 @@ end $$;
 
 -- ---------- admin_profiles ----------
 -- One row per administrator. Accounts are created manually in
--- Supabase Auth, then linked here (see README, section 5).
+-- Supabase Auth, then linked here (see docs/SITE.md, section 5).
 create table public.admin_profiles (
   id           uuid primary key default gen_random_uuid(),
   user_id      uuid not null unique references auth.users (id) on delete cascade,

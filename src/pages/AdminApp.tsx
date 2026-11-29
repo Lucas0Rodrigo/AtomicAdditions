@@ -37,7 +37,7 @@ export default function AdminApp({ path }: { path: string[] }) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20">
         <ErrorState title="The admin panel needs a backend">
-          Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then rebuild. See the README, section 3.
+          Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then rebuild. See docs/SITE.md, section 3.
         </ErrorState>
       </div>
     )
@@ -52,7 +52,7 @@ export default function AdminApp({ path }: { path: string[] }) {
           title="This account is not an administrator"
           action={<div className="flex gap-2"><Button small onClick={() => void signOut()}>Sign out</Button><Button small variant="ghost" onClick={() => navigate('#/')}>Back to the site</Button></div>}
         >
-          You are signed in, but the account has not been linked to the admin list. See the README, section 5.
+          You are signed in, but the account has not been linked to the admin list. See docs/SITE.md, section 5.
         </ErrorState>
       </div>
     )
