@@ -24,8 +24,11 @@ function useAutoplayTrailer() {
 }
 
 const YT_ORIGIN = 'https://www.youtube-nocookie.com'
-// Sizes a 16:9 iframe so it always covers the hero, like object-fit: cover.
-const cover = 'pointer-events-none absolute left-1/2 top-1/2 h-[max(100%,56.25vw)] w-[max(100%,177.78vh)] -translate-x-1/2 -translate-y-1/2 border-0'
+// Embedded players pick their quality from their own layout size. A fixed 1920x1080 player makes them
+// request 1080p on any screen; it is then scaled down (or up) with CSS to cover the hero, like object-fit: cover.
+const PLAYER_W = 1920
+const PLAYER_H = 1080
+const playerClass = 'pointer-events-none absolute left-1/2 top-1/2 h-[1080px] w-[1920px] max-w-none border-0'
 
 export function Hero({ trailerUrl }: { trailerUrl: string }) {
   const src = parseVideoUrl(trailerUrl)
@@ -33,6 +36,18 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
   const [muted, setMuted] = useState(true)
   const frame = useRef<HTMLIFrameElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(0)
+  useEffect(() => {
+    const el = stage.current
+    if (!el || !showTrailer || typeof ResizeObserver === 'undefined') return
+    const fit = () => setScale(Math.max(el.clientWidth / PLAYER_W, el.clientHeight / PLAYER_H))
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [showTrailer])
+  const playerStyle = { transform: `translate(-50%, -50%) scale(${scale || 1})`, visibility: scale ? ('visible' as const) : ('hidden' as const) }
   const canToggleSound = showTrailer && (src?.kind === 'youtube' || src?.kind === 'file')
 
   function toggleSound() {
@@ -45,12 +60,13 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
   return (
     <section id="overview" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
       {/* backdrop: the reactor image (always, and the only layer on phones), with the trailer playing over it on desktop */}
-      <div className="absolute inset-0 -z-10" aria-hidden>
+      <div ref={stage} className="absolute inset-0 -z-10" aria-hidden>
         <img src={siteConfig.heroImage} alt="" className="hero-backdrop h-full w-full object-cover opacity-50" />
         {showTrailer && src?.kind === 'youtube' && (
           <iframe
             ref={frame}
-            className={cover}
+            className={playerClass}
+            style={playerStyle}
             title="Atomic Additions trailer"
             tabIndex={-1}
             src={`${YT_ORIGIN}/embed/${src.id}?autoplay=1&mute=1&loop=1&playlist=${src.id}&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1`}
@@ -60,7 +76,8 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
         )}
         {showTrailer && src?.kind === 'vimeo' && (
           <iframe
-            className={cover}
+            className={playerClass}
+            style={playerStyle}
             title="Atomic Additions trailer"
             tabIndex={-1}
             src={`https://player.vimeo.com/video/${src.id}?background=1&autoplay=1&muted=1&loop=1`}
