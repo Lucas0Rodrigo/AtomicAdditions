@@ -3,6 +3,7 @@ import { parseHash } from '@/lib/router'
 import { parseVideoUrl, resolveMediaUrl } from '@/lib/video'
 import { sanitizeHtml } from '@/lib/sanitize'
 import { slugify, splitList } from '@/lib/format'
+import { isValidContactEmail, mailtoHref } from '@/lib/email'
 import { validateBug, validateDeclaredFiles, validateSuggestion, looksLikeExtension, safeFileName } from '../../supabase/functions/_shared/validation'
 
 describe('router', () => {
@@ -41,6 +42,25 @@ describe('media helpers', () => {
   })
 })
 
+describe('contact email validation', () => {
+  const injected = 'a@b.cc?subject=URGENTE&body=hello&bcc=me%40evil.com'
+
+  it('accepts ordinary addresses and rejects mailto query parameters', () => {
+    expect(isValidContactEmail('lucas+report@example.com')).toBe(true)
+    expect(isValidContactEmail('first.last@example.co.uk')).toBe(true)
+    expect(isValidContactEmail(injected)).toBe(false)
+    expect(isValidContactEmail('person%40example.com')).toBe(false)
+    expect(isValidContactEmail('first..last@example.com')).toBe(false)
+    expect(isValidContactEmail('person@example')).toBe(false)
+    expect(isValidContactEmail('person@-example.com')).toBe(false)
+  })
+
+  it('creates mailto links only for valid addresses', () => {
+    expect(mailtoHref('lucas+report@example.com')).toBe('mailto:lucas%2Breport@example.com')
+    expect(mailtoHref(injected)).toBeNull()
+  })
+})
+
 describe('server-side validation (Edge Functions)', () => {
   const okBug = { title: 'Crash', minecraftVersion: '1.21.1', modVersion: '1.1.0', modLoader: 'Forge', description: 'It crashed when opening.', steps: ['open'], contactEmail: '', githubUsername: '' }
   it('accepts a valid bug report and normalizes it', () => {
@@ -52,6 +72,12 @@ describe('server-side validation (Edge Functions)', () => {
   it('rejects missing fields, bad loader, no steps, bad contact', () => {
     const r = validateBug({ title: '', modLoader: 'Quilt-ish', steps: [], contactEmail: 'nope', githubUsername: '-bad-' })
     expect(Object.keys(r.errors).sort()).toEqual(['contactEmail', 'description', 'githubUsername', 'minecraftVersion', 'modLoader', 'modVersion', 'steps', 'title'])
+  })
+  it('rejects mailto parameter injection in bug reports and suggestions', () => {
+    const injected = 'a@b.cc?subject=URGENTE&body=hello&bcc=me%40evil.com'
+    expect(validateBug({ ...okBug, contactEmail: injected }).errors.contactEmail).toBeTruthy()
+    expect(validateSuggestion({ title: 'Idea', category: 'Machine', description: 'A long enough description.', contactEmail: injected }).errors.contactEmail).toBeTruthy()
+    expect(validateBug({ ...okBug, contactEmail: 'lucas+report@example.com' }).errors.contactEmail).toBeUndefined()
   })
   it('requires the loader name when "Other"', () => {
     expect(validateBug({ ...okBug, modLoader: 'Other' }).errors.otherLoader).toBeTruthy()
