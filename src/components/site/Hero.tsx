@@ -26,6 +26,8 @@ function useAutoplayTrailer() {
 const YT_ORIGIN = 'https://www.youtube-nocookie.com'
 // Embedded players pick their quality from their own layout size. A fixed 1920x1080 player makes them
 // request 1080p on any screen; it is then scaled down (or up) with CSS to cover the hero, like object-fit: cover.
+// YouTube draws its title/channel bar over the top of the player. Enlarging the player pushes that bar out of view.
+const YT_OVERSCAN = 1.18
 const PLAYER_W = 1920
 const PLAYER_H = 1080
 const playerClass = 'pointer-events-none absolute left-1/2 top-1/2 h-[1080px] w-[1920px] max-w-none border-0'
@@ -47,7 +49,26 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
     ro.observe(el)
     return () => ro.disconnect()
   }, [showTrailer])
-  const playerStyle = { transform: `translate(-50%, -50%) scale(${scale || 1})`, visibility: scale ? ('visible' as const) : ('hidden' as const) }
+  const playerStyle = (overscan = 1) => ({ transform: `translate(-50%, -50%) scale(${(scale || 1) * overscan})`, visibility: scale ? ('visible' as const) : ('hidden' as const) })
+  const kind = src?.kind
+  const [playing, setPlaying] = useState(false)
+  const heardPlayer = useRef(false)
+  useEffect(() => {
+    if (!showTrailer || kind !== 'youtube') { setPlaying(false); return }
+    heardPlayer.current = false
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== YT_ORIGIN || e.source !== frame.current?.contentWindow || typeof e.data !== 'string') return
+      try {
+        const d = JSON.parse(e.data)
+        const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? d.info?.playerState : undefined
+        if (typeof state === 'number') { heardPlayer.current = true; setPlaying(state === 1) }
+      } catch { /* not a player message */ }
+    }
+    window.addEventListener('message', onMessage)
+    // If the player never reports its state, show it anyway rather than leave the hero without a trailer.
+    const fallback = window.setTimeout(() => { if (!heardPlayer.current) setPlaying(true) }, 10000)
+    return () => { window.removeEventListener('message', onMessage); window.clearTimeout(fallback) }
+  }, [showTrailer, kind])
   const canToggleSound = showTrailer && (src?.kind === 'youtube' || src?.kind === 'file')
 
   function toggleSound() {
@@ -65,11 +86,12 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
         {showTrailer && src?.kind === 'youtube' && (
           <iframe
             ref={frame}
-            className={playerClass}
-            style={playerStyle}
+            className={`${playerClass} transition-opacity duration-700`}
+            style={{ ...playerStyle(YT_OVERSCAN), opacity: playing ? 1 : 0 }}
             title="Atomic Additions trailer"
             tabIndex={-1}
-            src={`${YT_ORIGIN}/embed/${src.id}?autoplay=1&mute=1&loop=1&playlist=${src.id}&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1`}
+            onLoad={() => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT_ORIGIN)}
+            src={`${YT_ORIGIN}/embed/${src.id}?origin=${encodeURIComponent(window.location.origin)}&autoplay=1&mute=1&loop=1&playlist=${src.id}&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1`}
             allow="autoplay; encrypted-media"
             referrerPolicy="strict-origin-when-cross-origin"
           />
@@ -77,7 +99,7 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
         {showTrailer && src?.kind === 'vimeo' && (
           <iframe
             className={playerClass}
-            style={playerStyle}
+            style={playerStyle()}
             title="Atomic Additions trailer"
             tabIndex={-1}
             src={`https://player.vimeo.com/video/${src.id}?background=1&autoplay=1&muted=1&loop=1`}
