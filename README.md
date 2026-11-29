@@ -1,4 +1,64 @@
-# Atomic Additions — portal oficial
+# Mekanism: Atomic Additions
+
+An add-on for [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) that expands late-game progression with new gases, advanced materials and additional processing systems, including ore multiplication of up to **16x**.
+
+**[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/mekanism-atomic-additions)** · **[Website and changelog](https://lucas0rodrigo.github.io/AtomicAdditions/)** · **[Report a bug or suggest an idea](https://lucas0rodrigo.github.io/AtomicAdditions/#/report)**
+
+## What it adds
+
+- **6 new gases** and specialized chemical reactions to produce advanced materials, including **Tantalum** and **Rhenium**.
+- New processing recipes that expand Mekanism's ore processing, letting resources that normally yield 5 ores produce **up to 16 ores** through the complete processing chain.
+- The **Atomic Material Reprocessor (AMR)**, a large multiblock machine for advanced gas processing, with Supercharged Coils, dedicated Ports and an enormous energy demand.
+- **Activated Crystals** and additional processing stages for advanced material production.
+- Integration with Mekanism's existing systems, including **JEI support**.
+
+## Supported versions
+
+| Minecraft | Loader | Latest release | Source branch |
+|---|---|---|---|
+| 1.21.1 | NeoForge | 1.1.1 | [`1.21.1-1.1.1`](https://github.com/Lucas0Rodrigo/AtomicAdditions/tree/1.21.1-1.1.1) |
+| 1.20.1 | Forge | 1.1.0 | [`1.20.1-1.1.0`](https://github.com/Lucas0Rodrigo/AtomicAdditions/tree/1.20.1-1.1.0) |
+
+Requires **Mekanism**. The mod is in beta: compatibility with untested mods is not guaranteed. If you find a bug, please report what happened, how to reproduce it and which mods were involved.
+
+## Source code
+
+This repository is organized by branches:
+
+- **`main`** (this branch): the [official website](#website-portal-oficial) and this README.
+- **Mod source, one branch per release**, named `<minecraft version>-<mod version>`, for example `1.21.1-1.1.1`. The release branches build the jar with the `Build` GitHub Actions workflow.
+- `1.21.1` and `1.20.1` are the older 1.0.x line, and `1.21.1-1.1.0` is the previous 1.21.1 release. They are kept for history.
+
+## License
+
+All Rights Reserved, as declared in the mod metadata and on CurseForge. The source is published for transparency, and reusing it requires the author's permission.
+
+<details>
+<summary><strong>Português (BR)</strong></summary>
+
+Um addon do [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) que amplia a progressão de end-game com novos gases, materiais avançados e sistemas adicionais de processamento, incluindo multiplicação de minérios de até **16x**.
+
+**[Baixar no CurseForge](https://www.curseforge.com/minecraft/mc-mods/mekanism-atomic-additions)** · **[Site e changelog](https://lucas0rodrigo.github.io/AtomicAdditions/)** · **[Reportar bug ou sugerir ideia](https://lucas0rodrigo.github.io/AtomicAdditions/#/report)**
+
+**O que adiciona**
+
+- **6 novos gases** e reações químicas especializadas para produzir materiais avançados, incluindo **Tântalo** e **Rênio**.
+- Novas receitas que expandem o processamento de minérios do Mekanism: recursos que normalmente rendem 5 minérios produzem **até 16 minérios** com a cadeia completa.
+- O **Reprocessador Material Atômico (RMA)**, uma grande máquina multibloco para processamento avançado de gases, com Supercharged Coils, Ports dedicados e uma enorme demanda de energia.
+- **Cristais Ativados** e etapas adicionais de processamento.
+- Integração com os sistemas do Mekanism, incluindo **suporte ao JEI**.
+
+**Versões:** 1.21.1 (NeoForge, versão 1.1.1, branch `1.21.1-1.1.1`) e 1.20.1 (Forge, versão 1.1.0, branch `1.20.1-1.1.0`). Requer o **Mekanism**. O mod está em beta, e a compatibilidade com mods não testados não é garantida.
+
+**Código-fonte:** a `main` guarda o site e este README. O código do mod fica em uma branch por versão, no formato `<versão do Minecraft>-<versão do mod>`. As branches `1.21.1`, `1.20.1` e `1.21.1-1.1.0` são versões antigas, mantidas para histórico.
+
+**Licença:** All Rights Reserved. O código é publicado por transparência, e reutilizá-lo exige permissão do autor.
+
+</details>
+
+---
+
+# Website (portal oficial)
 
 Site público + painel administrativo do mod **Atomic Additions** (addon do Mekanism).
 
