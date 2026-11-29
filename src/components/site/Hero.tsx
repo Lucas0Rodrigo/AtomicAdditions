@@ -70,36 +70,48 @@ export function Hero({ trailerUrl }: { trailerUrl: string }) {
         {showTrailer && src?.kind === 'file' && (
           <video ref={video} className="absolute inset-0 h-full w-full object-cover" src={src.url} autoPlay muted loop playsInline preload="auto" tabIndex={-1} />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-ink-950/95 via-ink-950/35 to-ink-950" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_42%,transparent,#090b0d_100%)]" />
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
-            backgroundSize: '64px 64px',
-            maskImage: 'radial-gradient(ellipse 60% 50% at 50% 45%, #000, transparent 75%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 60% 50% at 50% 45%, #000, transparent 75%)',
-          }}
-        />
+        {showTrailer ? (
+          <div className="absolute inset-0 bg-gradient-to-b from-ink-950/70 via-transparent to-ink-950" />
+        ) : (
+          <>
+          <div className="absolute inset-0 bg-gradient-to-b from-ink-950/95 via-ink-950/35 to-ink-950" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_42%,transparent,#090b0d_100%)]" />
+          <div
+            className="absolute inset-0 opacity-[0.07]"
+            style={{
+              backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+              maskImage: 'radial-gradient(ellipse 60% 50% at 50% 45%, #000, transparent 75%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 60% 50% at 50% 45%, #000, transparent 75%)',
+            }}
+          />
+          </>
+        )}
       </div>
 
       <div className="mx-auto flex w-full max-w-page flex-1 flex-col items-center justify-center px-5 pb-10 pt-28 text-center sm:px-8">
-        <p className="hero-step text-[12px] tracking-[0.3em] text-fg-dim" style={{ animationDelay: '0.5s' }}>
-          CHEMISTRY / TECHNOLOGY / MINECRAFT
-        </p>
+        {showTrailer ? (
+          <h1 className="sr-only">Atomic Additions: expanding the possibilities of Minecraft technology.</h1>
+        ) : (
+          <>
+          <p className="hero-step text-[12px] tracking-[0.3em] text-fg-dim" style={{ animationDelay: '0.5s' }}>
+            CHEMISTRY / TECHNOLOGY / MINECRAFT
+          </p>
 
-        <img
-          src={siteConfig.logoHero}
-          alt="Atomic Additions"
-          width={1100}
-          height={404}
-          className="hero-step mt-6 w-[min(90vw,560px)]"
-          style={{ animationDelay: '0.7s' }}
-        />
+          <img
+            src={siteConfig.logoHero}
+            alt="Atomic Additions"
+            width={1100}
+            height={404}
+            className="hero-step mt-6 w-[min(90vw,560px)]"
+            style={{ animationDelay: '0.7s' }}
+          />
 
-        <h1 className="hero-step mt-9 max-w-3xl text-balance font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-fg sm:text-5xl" style={{ animationDelay: '0.9s' }}>
-          Expanding the possibilities of Minecraft technology.
-        </h1>
+          <h1 className="hero-step mt-9 max-w-3xl text-balance font-display text-[2rem] font-medium leading-[1.12] tracking-tight text-fg sm:text-5xl" style={{ animationDelay: '0.9s' }}>
+            Expanding the possibilities of Minecraft technology.
+          </h1>
+          </>
+        )}
       </div>
 
       <div className="mx-auto flex w-full max-w-page items-center justify-between gap-4 px-5 pb-7 text-sm sm:px-8">

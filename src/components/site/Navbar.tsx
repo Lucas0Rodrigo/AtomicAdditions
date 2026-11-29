@@ -49,7 +49,7 @@ export function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${open ? 'border-b border-line bg-ink-950' : scrolled ? 'border-b border-line bg-ink-950/90 backdrop-blur-md' : 'border-b border-transparent bg-transparent'}`}>
       <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-6 px-5 sm:px-8">
         <a href="#/" onClick={go('#/')} className="shrink-0" aria-label="Atomic Additions, back to the top">
-          <img src={siteConfig.logoNav} alt="" width={86} height={36} className="h-9 w-auto" />
+          <img src={siteConfig.logoNav} alt="" width={98} height={36} className="h-9 w-auto" />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
