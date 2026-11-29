@@ -11,6 +11,7 @@ on:
     paths:
       - "supabase/functions/**"
       - "supabase/config.toml"
+      - "src/lib/email.ts"
       - ".github/workflows/deploy-functions.yml"
 
 permissions:
