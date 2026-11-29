@@ -10,7 +10,7 @@ where contact_email is not null
   and not (
     char_length(contact_email) between 3 and 254
     and char_length(split_part(contact_email, '@', 1)) between 1 and 64
-    and contact_email ~ '^[A-Za-z0-9!#$''*+_-]+(\.[A-Za-z0-9!#$''*+_-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
+    and contact_email ~ '^[A-Za-z0-9_+-]+(\.[A-Za-z0-9_+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
   );
 
 alter table public.bug_reports
@@ -20,7 +20,7 @@ alter table public.bug_reports
     or (
       char_length(contact_email) between 3 and 254
       and char_length(split_part(contact_email, '@', 1)) between 1 and 64
-      and contact_email ~ '^[A-Za-z0-9!#$''*+_-]+(\.[A-Za-z0-9!#$''*+_-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
+      and contact_email ~ '^[A-Za-z0-9_+-]+(\.[A-Za-z0-9_+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
     )
   );
 
@@ -33,7 +33,7 @@ where contact_email is not null
   and not (
     char_length(contact_email) between 3 and 254
     and char_length(split_part(contact_email, '@', 1)) between 1 and 64
-    and contact_email ~ '^[A-Za-z0-9!#$''*+_-]+(\.[A-Za-z0-9!#$''*+_-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
+    and contact_email ~ '^[A-Za-z0-9_+-]+(\.[A-Za-z0-9_+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
   );
 
 alter table public.suggestions
@@ -43,6 +43,6 @@ alter table public.suggestions
     or (
       char_length(contact_email) between 3 and 254
       and char_length(split_part(contact_email, '@', 1)) between 1 and 64
-      and contact_email ~ '^[A-Za-z0-9!#$''*+_-]+(\.[A-Za-z0-9!#$''*+_-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
+      and contact_email ~ '^[A-Za-z0-9_+-]+(\.[A-Za-z0-9_+-]+)*@([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$'
     )
   );
