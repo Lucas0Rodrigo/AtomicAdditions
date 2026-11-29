@@ -1,13 +1,13 @@
 import { Field, fieldProps } from '@/components/ui/Field'
+import { isValidContactEmail } from '@/lib/email'
 
 export const REQUIRED_NOTE = '* Required fields. Please do not include passwords, personal data or access tokens in your report or attachments.'
 
-const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
 const GITHUB_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/
 
 export function validateContact(email: string, github: string): Record<string, string> {
   const e: Record<string, string> = {}
-  if (email.trim() && !EMAIL_RE.test(email.trim())) e.contactEmail = 'Enter a valid email address.'
+  if (email.trim() && !isValidContactEmail(email)) e.contactEmail = 'Enter a valid email address.'
   if (github.trim() && !GITHUB_RE.test(github.trim().replace(/^@/, ''))) e.githubUsername = 'Enter a valid GitHub username.'
   return e
 }
