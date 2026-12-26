@@ -51,5 +51,9 @@
   "advancements.atomicadditions.great_multiplication.desc": "Join Rhenium with Activated Crystals and get twice the shards of the HCl path.",
   "book.atomicadditions.manual.name": "Atomic Manual",
   "book.atomicadditions.manual.landing": "Everything you need to know about atomic fusion, from the first gas to the great multiplication.",
-  "item.atomicadditions.advancement_icon": "Advancement Icon"
+  "item.atomicadditions.advancement_icon": "Advancement Icon",
+
+  "block.atomicadditions.niobium_coil": "Niobium Coil",
+  "advancements.atomicadditions.reduced_tariff.title": "Reduced Tariff",
+  "advancements.atomicadditions.reduced_tariff.desc": "Run the AMR with a powered Niobium Coil and pay less energy per recipe."
 }

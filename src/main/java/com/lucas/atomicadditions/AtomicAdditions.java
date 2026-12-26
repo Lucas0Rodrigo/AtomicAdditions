@@ -46,6 +46,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
 
 @Mod(AtomicAdditions.MODID)
 public class AtomicAdditions {
@@ -109,6 +112,19 @@ public class AtomicAdditions {
                     AtomicAdditions::createCasingPort
             );
 
+    public static final RegistryObject<Block> NIOBIUM_COIL =
+            BLOCKS.register(
+                    "niobium_coil",
+                    () -> new NiobiumCoilBlock(
+                            BlockBehaviour.Properties.of()
+                                    .mapColor(MapColor.COLOR_PURPLE)
+                                    .strength(3.5F, 6.0F)
+                                    .requiresCorrectToolForDrops()
+                                    .sound(SoundType.METAL)
+                                    .noOcclusion()
+                    )
+            );
+
     public static final RegistryObject<BlockEntityType<AtomicCasingBlockEntity>>
             ATOMIC_CASING_BLOCK_ENTITY =
             BLOCK_ENTITIES.register(
@@ -143,6 +159,15 @@ public class AtomicAdditions {
                     "casing_port",
                     () -> new BlockItem(
                             CASING_PORT.get(),
+                            new Item.Properties()
+                    )
+            );
+
+    public static final RegistryObject<Item> NIOBIUM_COIL_ITEM =
+            ITEMS.register(
+                    "niobium_coil",
+                    () -> new BlockItem(
+                            NIOBIUM_COIL.get(),
                             new Item.Properties()
                     )
             );
@@ -202,6 +227,11 @@ public class AtomicAdditions {
 
         modEventBus.addListener(
                 this::clientSetup
+        );
+
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                AtomicConfig.SPEC
         );
 
         SOUND_EVENTS.register(
@@ -300,6 +330,10 @@ public class AtomicAdditions {
 
             event.accept(
                     CASING_PORT_ITEM.get()
+            );
+
+            event.accept(
+                    NIOBIUM_COIL_ITEM.get()
             );
         }
     }

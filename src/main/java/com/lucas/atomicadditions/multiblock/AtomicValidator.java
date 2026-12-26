@@ -75,7 +75,8 @@ public class AtomicValidator extends CuboidStructureValidator<AtomicMultiblockDa
             BlockPos pos
     ) {
         return super.validateInner(state, chunkMap, pos)
-                || state.getBlock() == SUPERCHARGED_COIL;
+                || state.getBlock() == SUPERCHARGED_COIL
+                || state.getBlock() == AtomicAdditions.NIOBIUM_COIL.get();
     }
 
     @Override

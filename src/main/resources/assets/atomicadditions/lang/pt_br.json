@@ -51,5 +51,9 @@
   "advancements.atomicadditions.great_multiplication.desc": "Una o Rênio aos Cristais Ativados e obtenha o dobro de fragmentos do caminho do HCl.",
   "book.atomicadditions.manual.name": "Manual Atômico",
   "book.atomicadditions.manual.landing": "Tudo o que você precisa saber sobre fusão atômica, do primeiro gás à grande multiplicação.",
-  "item.atomicadditions.advancement_icon": "Ícone de Conquista"
+  "item.atomicadditions.advancement_icon": "Ícone de Conquista",
+
+  "block.atomicadditions.niobium_coil": "Bobina de Nióbio",
+  "advancements.atomicadditions.reduced_tariff.title": "Tarifa Reduzida",
+  "advancements.atomicadditions.reduced_tariff.desc": "Use o RMA com uma Bobina de Nióbio recebendo energia e gaste menos energia por receita."
 }

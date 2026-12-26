@@ -12,9 +12,20 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import com.lucas.atomicadditions.AtomicAdditions;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 
 public class AtomicCasingRenderer
         implements BlockEntityRenderer<AtomicCasingBlockEntity> {
+
+    // ---- Brilho de calor das bobinas (ajuste aqui conforme os prints) ----
+    private static final float HEAT_ALPHA_MAX = 0.40F;
+    private static final float HEAT_HALO_PADDING = 0.07F;
+    private static final float HEAT_HALO_ALPHA = 0.30F;
+    private static final float HEAT_UP_RATE = 0.12F;
+    private static final float HEAT_DOWN_RATE = 0.04F;
+    private static final float HEAT_PULSE_SPEED = 0.25F;
 
     private static final float SPHERE_RADIUS =
             0.285F;
@@ -98,6 +109,14 @@ public class AtomicCasingRenderer
                 || !multiblock.isFormed()) {
             return;
         }
+
+        renderCoilHeat(
+                blockEntity,
+                multiblock,
+                partialTick,
+                poseStack,
+                buffer
+        );
 
         List<Integer> colors =
                 getActiveInputColors(
@@ -343,6 +362,206 @@ public class AtomicCasingRenderer
         }
 
         poseStack.popPose();
+    }
+
+    /**
+     * Brilho de calor nas bobinas que estão recebendo energia.
+     * Funciona para qualquer bloco de bobina (a do Mekanism e a de Nióbio),
+     * esquenta e esfria de forma gradual e pulsa levemente.
+     */
+    private void renderCoilHeat(
+            AtomicCasingBlockEntity blockEntity,
+            AtomicMultiblockData multiblock,
+            float partialTick,
+            PoseStack poseStack,
+            MultiBufferSource buffer
+    ) {
+        Level level = blockEntity.getLevel();
+
+        if (level == null || multiblock.coils.isEmpty()) {
+            return;
+        }
+
+        double time = level.getGameTime() + partialTick;
+
+        float dt = Double.isNaN(multiblock.coilHeatTime)
+                ? 0F
+                : (float) Mth.clamp(
+                time - multiblock.coilHeatTime,
+                0D,
+                5D
+        );
+
+        multiblock.coilHeatTime = time;
+
+        multiblock.coilHeat.keySet().retainAll(multiblock.coils);
+
+        VertexConsumer consumer = null;
+
+        Matrix4f matrix = poseStack.last().pose();
+
+        for (BlockPos coilPos : multiblock.coils) {
+            boolean energized =
+                    multiblock.energizedCoils.contains(coilPos);
+
+            float heat =
+                    multiblock.coilHeat.getOrDefault(coilPos, 0F);
+
+            float rate =
+                    energized ? HEAT_UP_RATE : HEAT_DOWN_RATE;
+
+            heat += ((energized ? 1F : 0F) - heat)
+                    * (1F - (float) Math.exp(-rate * dt));
+
+            if (heat < 0.01F && !energized) {
+                heat = 0F;
+            }
+
+            multiblock.coilHeat.put(coilPos, heat);
+
+            if (heat <= 0F) {
+                continue;
+            }
+
+            if (consumer == null) {
+                consumer = buffer.getBuffer(
+                        MekanismRenderType.MEK_LIGHTNING
+                );
+            }
+
+            boolean niobium =
+                    level.getBlockState(coilPos).getBlock()
+                            == AtomicAdditions.NIOBIUM_COIL.get();
+
+            float minXZ = niobium ? 0.125F : 0.25F;
+            float maxXZ = niobium ? 0.875F : 0.75F;
+
+            float ox = coilPos.getX() - blockEntity.getBlockPos().getX();
+            float oy = coilPos.getY() - blockEntity.getBlockPos().getY();
+            float oz = coilPos.getZ() - blockEntity.getBlockPos().getZ();
+
+            float pulse =
+                    0.85F + 0.15F * Mth.sin(
+                            (float) time * HEAT_PULSE_SPEED
+                                    + coilPos.hashCode() * 0.37F
+                    );
+
+            // brasa vermelha -> laranja -> amarelo quase branco
+            float red = 1.0F;
+            float green = Mth.lerp(heat, 0.10F, 0.80F);
+            float blue = Mth.lerp(heat * heat, 0.0F, 0.45F);
+
+            float alpha = HEAT_ALPHA_MAX * heat * pulse;
+
+            drawGlowBox(
+                    consumer,
+                    matrix,
+                    ox + minXZ - 0.005F,
+                    oy - 0.005F,
+                    oz + minXZ - 0.005F,
+                    ox + maxXZ + 0.005F,
+                    oy + 1.005F,
+                    oz + maxXZ + 0.005F,
+                    red,
+                    green,
+                    blue,
+                    alpha,
+                    alpha * 0.35F
+            );
+
+            drawGlowBox(
+                    consumer,
+                    matrix,
+                    ox + minXZ - HEAT_HALO_PADDING,
+                    oy - HEAT_HALO_PADDING,
+                    oz + minXZ - HEAT_HALO_PADDING,
+                    ox + maxXZ + HEAT_HALO_PADDING,
+                    oy + 1F + HEAT_HALO_PADDING,
+                    oz + maxXZ + HEAT_HALO_PADDING,
+                    red,
+                    green * 0.8F,
+                    blue,
+                    alpha * HEAT_HALO_ALPHA,
+                    alpha * HEAT_HALO_ALPHA * 0.35F
+            );
+        }
+    }
+
+    /** Caixa translúcida com degradê vertical (mais quente em cima). */
+    private void drawGlowBox(
+            VertexConsumer consumer,
+            Matrix4f matrix,
+            float x0,
+            float y0,
+            float z0,
+            float x1,
+            float y1,
+            float z1,
+            float red,
+            float green,
+            float blue,
+            float alphaTop,
+            float alphaBottom
+    ) {
+        // sul
+        glowQuad(consumer, matrix, red, green, blue,
+                x0, y0, z1, alphaBottom,
+                x1, y0, z1, alphaBottom,
+                x1, y1, z1, alphaTop,
+                x0, y1, z1, alphaTop);
+        // norte
+        glowQuad(consumer, matrix, red, green, blue,
+                x1, y0, z0, alphaBottom,
+                x0, y0, z0, alphaBottom,
+                x0, y1, z0, alphaTop,
+                x1, y1, z0, alphaTop);
+        // leste
+        glowQuad(consumer, matrix, red, green, blue,
+                x1, y0, z1, alphaBottom,
+                x1, y0, z0, alphaBottom,
+                x1, y1, z0, alphaTop,
+                x1, y1, z1, alphaTop);
+        // oeste
+        glowQuad(consumer, matrix, red, green, blue,
+                x0, y0, z0, alphaBottom,
+                x0, y0, z1, alphaBottom,
+                x0, y1, z1, alphaTop,
+                x0, y1, z0, alphaTop);
+        // topo
+        glowQuad(consumer, matrix, red, green, blue,
+                x0, y1, z0, alphaTop,
+                x0, y1, z1, alphaTop,
+                x1, y1, z1, alphaTop,
+                x1, y1, z0, alphaTop);
+        // base
+        glowQuad(consumer, matrix, red, green, blue,
+                x0, y0, z1, alphaBottom,
+                x0, y0, z0, alphaBottom,
+                x1, y0, z0, alphaBottom,
+                x1, y0, z1, alphaBottom);
+    }
+
+    /** Desenha a face nos dois sentidos, para não depender do culling. */
+    private void glowQuad(
+            VertexConsumer consumer,
+            Matrix4f matrix,
+            float red,
+            float green,
+            float blue,
+            float x1, float y1, float z1, float a1,
+            float x2, float y2, float z2, float a2,
+            float x3, float y3, float z3, float a3,
+            float x4, float y4, float z4, float a4
+    ) {
+        addVertex(consumer, matrix, x1, y1, z1, red, green, blue, a1);
+        addVertex(consumer, matrix, x2, y2, z2, red, green, blue, a2);
+        addVertex(consumer, matrix, x3, y3, z3, red, green, blue, a3);
+        addVertex(consumer, matrix, x4, y4, z4, red, green, blue, a4);
+
+        addVertex(consumer, matrix, x4, y4, z4, red, green, blue, a4);
+        addVertex(consumer, matrix, x3, y3, z3, red, green, blue, a3);
+        addVertex(consumer, matrix, x2, y2, z2, red, green, blue, a2);
+        addVertex(consumer, matrix, x1, y1, z1, red, green, blue, a1);
     }
 
     private void updateOrbit(

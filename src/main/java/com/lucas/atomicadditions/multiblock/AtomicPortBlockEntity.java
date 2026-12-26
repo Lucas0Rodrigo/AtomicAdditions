@@ -113,6 +113,16 @@ public class AtomicPortBlockEntity
         return super.persists(type);
     }
 
+    /** Janela (em ticks) em que a Porta conta como "recebendo energia". */
+    private static final long ENERGIZED_WINDOW_TICKS = 20L;
+
+    private long lastEnergyGameTime = Long.MIN_VALUE / 2;
+
+    /** Verdadeiro se esta Porta repassou energia ao AMR no último segundo. */
+    public boolean isEnergized(long gameTime) {
+        return gameTime - lastEnergyGameTime <= ENERGIZED_WINDOW_TICKS;
+    }
+
     @Override
     protected boolean onUpdateServer(
             AtomicMultiblockData multiblock
@@ -150,6 +160,11 @@ public class AtomicPortBlockEntity
                         );
 
                 if (!extracted.isZero()) {
+
+                    if (getLevel() != null) {
+                        lastEnergyGameTime =
+                                getLevel().getGameTime();
+                    }
 
                     multiblock.energyContainer.insert(
                             extracted,

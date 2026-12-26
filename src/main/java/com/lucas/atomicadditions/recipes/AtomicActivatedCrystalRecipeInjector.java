@@ -19,6 +19,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public final class AtomicActivatedCrystalRecipeInjector {
 
@@ -36,7 +38,16 @@ public final class AtomicActivatedCrystalRecipeInjector {
                         .getServer()
                         .getRecipeManager();
 
-        injectRecipes(recipeManager);
+        try {
+            injectRecipes(recipeManager);
+        } catch (RuntimeException exception) {
+            AtomicAdditions.LOGGER.error(
+                    "Atomic Additions: falha ao gerar as receitas do "
+                            + "cristal ativado. O jogador não será "
+                            + "impedido de entrar no mundo.",
+                    exception
+            );
+        }
     }
 
     public static void injectRecipes(
@@ -296,8 +307,23 @@ public final class AtomicActivatedCrystalRecipeInjector {
             }
         }
 
+        Map<ResourceLocation, Recipe<?>> uniqueRecipes =
+                new LinkedHashMap<>();
+
+        for (Recipe<?> recipe : finalRecipes) {
+            if (uniqueRecipes.putIfAbsent(
+                    recipe.getId(),
+                    recipe
+            ) != null) {
+                AtomicAdditions.LOGGER.warn(
+                        "Atomic Additions: receita duplicada ignorada: {}",
+                        recipe.getId()
+                );
+            }
+        }
+
         recipeManager.replaceRecipes(
-                finalRecipes
+                uniqueRecipes.values()
         );
 
         MekanismRecipeType.clearCache();

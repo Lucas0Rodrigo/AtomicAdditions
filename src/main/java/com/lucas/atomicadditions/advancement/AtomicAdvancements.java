@@ -19,6 +19,7 @@ public final class AtomicAdvancements {
     public static final String GAS_COPPER = "gas_copper";
     public static final String GAS_PALLADIUM = "gas_palladium";
     public static final String EASY_PATH = "easy_path";
+    public static final String REDUCED_TARIFF = "reduced_tariff";
     public static final String GREAT_MULTIPLICATION = "great_multiplication";
 
     /** Raio (em blocos) em que jogadores recebem conquistas de multiblocks. */
