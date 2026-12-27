@@ -15,14 +15,25 @@ import org.joml.Matrix4f;
 import com.lucas.atomicadditions.AtomicAdditions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.client.model.data.ModelData;
 
 public class AtomicCasingRenderer
         implements BlockEntityRenderer<AtomicCasingBlockEntity> {
 
     // ---- Brilho de calor das bobinas (ajuste aqui conforme os prints) ----
-    private static final float HEAT_ALPHA_MAX = 0.40F;
-    private static final float HEAT_HALO_PADDING = 0.07F;
-    private static final float HEAT_HALO_ALPHA = 0.30F;
+    // Força da camada com a textura do próprio modelo (os detalhes brilham).
+    private static final float HEAT_TEXTURE_STRENGTH = 1.00F;
+    // Força da camada lisa (esquenta também as partes escuras do modelo).
+    private static final float HEAT_FLAT_STRENGTH = 0.28F;
+    // Quanto cada camada "incha" para não brigar com o modelo original.
+    private static final float HEAT_TEXTURE_SCALE = 1.002F;
+    private static final float HEAT_FLAT_SCALE = 1.004F;
     private static final float HEAT_UP_RATE = 0.12F;
     private static final float HEAT_DOWN_RATE = 0.04F;
     private static final float HEAT_PULSE_SPEED = 0.25F;
@@ -364,10 +375,23 @@ public class AtomicCasingRenderer
         poseStack.popPose();
     }
 
+    private record HotCoil(
+            float x,
+            float y,
+            float z,
+            BlockState state,
+            float red,
+            float green,
+            float blue
+    ) {
+    }
+
     /**
      * Brilho de calor nas bobinas que estão recebendo energia.
-     * Funciona para qualquer bloco de bobina (a do Mekanism e a de Nióbio),
-     * esquenta e esfria de forma gradual e pulsa levemente.
+     * O próprio modelo da bobina (a do Mekanism ou a de Nióbio) é desenhado
+     * de novo por cima, em luz máxima e com tom de brasa, somado à imagem
+     * original. Assim os anéis e fios acendem no formato exato do modelo.
+     * O calor sobe e desce de forma gradual e pulsa levemente.
      */
     private void renderCoilHeat(
             AtomicCasingBlockEntity blockEntity,
@@ -396,9 +420,7 @@ public class AtomicCasingRenderer
 
         multiblock.coilHeat.keySet().retainAll(multiblock.coils);
 
-        VertexConsumer consumer = null;
-
-        Matrix4f matrix = poseStack.last().pose();
+        List<HotCoil> hot = new ArrayList<>();
 
         for (BlockPos coilPos : multiblock.coils) {
             boolean energized =
@@ -423,22 +445,11 @@ public class AtomicCasingRenderer
                 continue;
             }
 
-            if (consumer == null) {
-                consumer = buffer.getBuffer(
-                        MekanismRenderType.MEK_LIGHTNING
-                );
+            BlockState state = level.getBlockState(coilPos);
+
+            if (state.isAir()) {
+                continue;
             }
-
-            boolean niobium =
-                    level.getBlockState(coilPos).getBlock()
-                            == AtomicAdditions.NIOBIUM_COIL.get();
-
-            float minXZ = niobium ? 0.125F : 0.25F;
-            float maxXZ = niobium ? 0.875F : 0.75F;
-
-            float ox = coilPos.getX() - blockEntity.getBlockPos().getX();
-            float oy = coilPos.getY() - blockEntity.getBlockPos().getY();
-            float oz = coilPos.getZ() - blockEntity.getBlockPos().getZ();
 
             float pulse =
                     0.85F + 0.15F * Mth.sin(
@@ -447,121 +458,85 @@ public class AtomicCasingRenderer
                     );
 
             // brasa vermelha -> laranja -> amarelo quase branco
-            float red = 1.0F;
-            float green = Mth.lerp(heat, 0.10F, 0.80F);
-            float blue = Mth.lerp(heat * heat, 0.0F, 0.45F);
+            float intensity = heat * pulse;
+            float red = 1.0F * intensity;
+            float green = Mth.lerp(heat, 0.12F, 0.78F) * intensity;
+            float blue = Mth.lerp(heat * heat, 0.0F, 0.40F) * intensity;
 
-            float alpha = HEAT_ALPHA_MAX * heat * pulse;
-
-            drawGlowBox(
-                    consumer,
-                    matrix,
-                    ox + minXZ - 0.005F,
-                    oy - 0.005F,
-                    oz + minXZ - 0.005F,
-                    ox + maxXZ + 0.005F,
-                    oy + 1.005F,
-                    oz + maxXZ + 0.005F,
+            hot.add(new HotCoil(
+                    coilPos.getX() - blockEntity.getBlockPos().getX(),
+                    coilPos.getY() - blockEntity.getBlockPos().getY(),
+                    coilPos.getZ() - blockEntity.getBlockPos().getZ(),
+                    state,
                     red,
                     green,
-                    blue,
-                    alpha,
-                    alpha * 0.35F
-            );
-
-            drawGlowBox(
-                    consumer,
-                    matrix,
-                    ox + minXZ - HEAT_HALO_PADDING,
-                    oy - HEAT_HALO_PADDING,
-                    oz + minXZ - HEAT_HALO_PADDING,
-                    ox + maxXZ + HEAT_HALO_PADDING,
-                    oy + 1F + HEAT_HALO_PADDING,
-                    oz + maxXZ + HEAT_HALO_PADDING,
-                    red,
-                    green * 0.8F,
-                    blue,
-                    alpha * HEAT_HALO_ALPHA,
-                    alpha * HEAT_HALO_ALPHA * 0.35F
-            );
+                    blue
+            ));
         }
+
+        if (hot.isEmpty()) {
+            return;
+        }
+
+        BlockRenderDispatcher dispatcher =
+                Minecraft.getInstance().getBlockRenderer();
+
+        // Duas passadas separadas: o buffer anterior é encerrado ao pedir
+        // outro tipo de render, então não dá para intercalar.
+        drawHotCoils(
+                buffer.getBuffer(AtomicRenderTypes.COIL_HEAT),
+                poseStack,
+                dispatcher,
+                hot,
+                HEAT_TEXTURE_STRENGTH,
+                HEAT_TEXTURE_SCALE
+        );
+
+        drawHotCoils(
+                buffer.getBuffer(AtomicRenderTypes.COIL_HEAT_FLAT),
+                poseStack,
+                dispatcher,
+                hot,
+                HEAT_FLAT_STRENGTH,
+                HEAT_FLAT_SCALE
+        );
     }
 
-    /** Caixa translúcida com degradê vertical (mais quente em cima). */
-    private void drawGlowBox(
+    private void drawHotCoils(
             VertexConsumer consumer,
-            Matrix4f matrix,
-            float x0,
-            float y0,
-            float z0,
-            float x1,
-            float y1,
-            float z1,
-            float red,
-            float green,
-            float blue,
-            float alphaTop,
-            float alphaBottom
+            PoseStack poseStack,
+            BlockRenderDispatcher dispatcher,
+            List<HotCoil> hotCoils,
+            float strength,
+            float scale
     ) {
-        // sul
-        glowQuad(consumer, matrix, red, green, blue,
-                x0, y0, z1, alphaBottom,
-                x1, y0, z1, alphaBottom,
-                x1, y1, z1, alphaTop,
-                x0, y1, z1, alphaTop);
-        // norte
-        glowQuad(consumer, matrix, red, green, blue,
-                x1, y0, z0, alphaBottom,
-                x0, y0, z0, alphaBottom,
-                x0, y1, z0, alphaTop,
-                x1, y1, z0, alphaTop);
-        // leste
-        glowQuad(consumer, matrix, red, green, blue,
-                x1, y0, z1, alphaBottom,
-                x1, y0, z0, alphaBottom,
-                x1, y1, z0, alphaTop,
-                x1, y1, z1, alphaTop);
-        // oeste
-        glowQuad(consumer, matrix, red, green, blue,
-                x0, y0, z0, alphaBottom,
-                x0, y0, z1, alphaBottom,
-                x0, y1, z1, alphaTop,
-                x0, y1, z0, alphaTop);
-        // topo
-        glowQuad(consumer, matrix, red, green, blue,
-                x0, y1, z0, alphaTop,
-                x0, y1, z1, alphaTop,
-                x1, y1, z1, alphaTop,
-                x1, y1, z0, alphaTop);
-        // base
-        glowQuad(consumer, matrix, red, green, blue,
-                x0, y0, z1, alphaBottom,
-                x0, y0, z0, alphaBottom,
-                x1, y0, z0, alphaBottom,
-                x1, y0, z1, alphaBottom);
-    }
+        for (HotCoil coil : hotCoils) {
+            BakedModel model =
+                    dispatcher.getBlockModel(coil.state());
 
-    /** Desenha a face nos dois sentidos, para não depender do culling. */
-    private void glowQuad(
-            VertexConsumer consumer,
-            Matrix4f matrix,
-            float red,
-            float green,
-            float blue,
-            float x1, float y1, float z1, float a1,
-            float x2, float y2, float z2, float a2,
-            float x3, float y3, float z3, float a3,
-            float x4, float y4, float z4, float a4
-    ) {
-        addVertex(consumer, matrix, x1, y1, z1, red, green, blue, a1);
-        addVertex(consumer, matrix, x2, y2, z2, red, green, blue, a2);
-        addVertex(consumer, matrix, x3, y3, z3, red, green, blue, a3);
-        addVertex(consumer, matrix, x4, y4, z4, red, green, blue, a4);
+            poseStack.pushPose();
 
-        addVertex(consumer, matrix, x4, y4, z4, red, green, blue, a4);
-        addVertex(consumer, matrix, x3, y3, z3, red, green, blue, a3);
-        addVertex(consumer, matrix, x2, y2, z2, red, green, blue, a2);
-        addVertex(consumer, matrix, x1, y1, z1, red, green, blue, a1);
+            poseStack.translate(coil.x(), coil.y(), coil.z());
+            poseStack.translate(0.5D, 0.5D, 0.5D);
+            poseStack.scale(scale, scale, scale);
+            poseStack.translate(-0.5D, -0.5D, -0.5D);
+
+            dispatcher.getModelRenderer().renderModel(
+                    poseStack.last(),
+                    consumer,
+                    coil.state(),
+                    model,
+                    coil.red() * strength,
+                    coil.green() * strength,
+                    coil.blue() * strength,
+                    LightTexture.FULL_BRIGHT,
+                    OverlayTexture.NO_OVERLAY,
+                    ModelData.EMPTY,
+                    null
+            );
+
+            poseStack.popPose();
+        }
     }
 
     private void updateOrbit(
