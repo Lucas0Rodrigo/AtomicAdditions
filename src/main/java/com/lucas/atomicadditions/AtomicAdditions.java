@@ -367,6 +367,9 @@ public class AtomicAdditions {
                             "inventory"
                     )
             );
+
+            event.register(AtomicHeatModels.NIOBIUM);
+            event.register(AtomicHeatModels.MEKANISM);
         }
 
         @SubscribeEvent

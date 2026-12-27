@@ -1,0 +1,9 @@
+{
+  "parent": "mekanism:block/supercharged_coil",
+  "textures": {
+    "2": "atomicadditions:block/mekanism_coil_ports_hot",
+    "3": "atomicadditions:block/mekanism_coil_ports_led_hot",
+    "coil": "atomicadditions:block/mekanism_coil_hot",
+    "particle": "atomicadditions:block/mekanism_coil_hot"
+  }
+}

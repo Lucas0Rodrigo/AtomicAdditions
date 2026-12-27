@@ -1,0 +1,11 @@
+{
+  "parent": "atomicadditions:block/niobium_coil",
+  "textures": {
+    "2": "atomicadditions:block/niobium_coil_ports_hot",
+    "3": "atomicadditions:block/niobium_coil_ports_led_hot",
+    "4": "atomicadditions:block/niobium_coil_hot",
+    "5": "atomicadditions:block/niobium_coil_rings_hot",
+    "6": "atomicadditions:block/niobium_coil_wire_hot",
+    "particle": "atomicadditions:block/niobium_coil_hot"
+  }
+}
