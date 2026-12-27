@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
+    "facing=up": {
       "model": "atomicadditions:block/niobium_coil"
+    },
+    "facing=down": {
+      "model": "atomicadditions:block/niobium_coil",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "atomicadditions:block/niobium_coil",
+      "x": -90,
+      "y": 180
+    },
+    "facing=south": {
+      "model": "atomicadditions:block/niobium_coil",
+      "x": -90
+    },
+    "facing=east": {
+      "model": "atomicadditions:block/niobium_coil",
+      "x": -90,
+      "y": -90
+    },
+    "facing=west": {
+      "model": "atomicadditions:block/niobium_coil",
+      "x": -90,
+      "y": 90
     }
   }
 }

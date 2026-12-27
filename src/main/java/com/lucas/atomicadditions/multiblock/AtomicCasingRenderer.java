@@ -22,21 +22,34 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.data.ModelData;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 
 public class AtomicCasingRenderer
         implements BlockEntityRenderer<AtomicCasingBlockEntity> {
 
     // ---- Brilho de calor das bobinas (ajuste aqui conforme os prints) ----
     // Força da camada com a textura do próprio modelo (os detalhes brilham).
-    private static final float HEAT_TEXTURE_STRENGTH = 1.00F;
+    private static final float HEAT_TEXTURE_STRENGTH = 0.50F;
     // Força da camada lisa (esquenta também as partes escuras do modelo).
-    private static final float HEAT_FLAT_STRENGTH = 0.28F;
+    private static final float HEAT_FLAT_STRENGTH = 0.10F;
     // Quanto cada camada "incha" para não brigar com o modelo original.
     private static final float HEAT_TEXTURE_SCALE = 1.002F;
     private static final float HEAT_FLAT_SCALE = 1.004F;
     private static final float HEAT_UP_RATE = 0.12F;
     private static final float HEAT_DOWN_RATE = 0.04F;
     private static final float HEAT_PULSE_SPEED = 0.25F;
+
+    private static final Direction[] HEAT_QUAD_SIDES = {
+            null,
+            Direction.DOWN,
+            Direction.UP,
+            Direction.NORTH,
+            Direction.SOUTH,
+            Direction.WEST,
+            Direction.EAST
+    };
 
     private static final float SPHERE_RADIUS =
             0.285F;
@@ -521,19 +534,35 @@ public class AtomicCasingRenderer
             poseStack.scale(scale, scale, scale);
             poseStack.translate(-0.5D, -0.5D, -0.5D);
 
-            dispatcher.getModelRenderer().renderModel(
-                    poseStack.last(),
-                    consumer,
-                    coil.state(),
-                    model,
-                    coil.red() * strength,
-                    coil.green() * strength,
-                    coil.blue() * strength,
-                    LightTexture.FULL_BRIGHT,
-                    OverlayTexture.NO_OVERLAY,
-                    ModelData.EMPTY,
-                    null
-            );
+            float red = coil.red() * strength;
+            float green = coil.green() * strength;
+            float blue = coil.blue() * strength;
+
+            PoseStack.Pose pose = poseStack.last();
+
+            RandomSource random = RandomSource.create();
+
+            for (Direction side : HEAT_QUAD_SIDES) {
+                random.setSeed(42L);
+
+                for (BakedQuad quad : model.getQuads(
+                        coil.state(),
+                        side,
+                        random,
+                        ModelData.EMPTY,
+                        null
+                )) {
+                    consumer.putBulkData(
+                            pose,
+                            quad,
+                            red,
+                            green,
+                            blue,
+                            LightTexture.FULL_BRIGHT,
+                            OverlayTexture.NO_OVERLAY
+                    );
+                }
+            }
 
             poseStack.popPose();
         }
