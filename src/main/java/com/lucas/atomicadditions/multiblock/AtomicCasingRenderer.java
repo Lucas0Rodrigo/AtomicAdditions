@@ -28,13 +28,14 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.core.Vec3i;
 
 public class AtomicCasingRenderer
         implements BlockEntityRenderer<AtomicCasingBlockEntity> {
 
     // ---- Brilho de calor das bobinas (ajuste aqui conforme os prints) ----
-    // Força geral do brilho (1.0 = as texturas *_hot.png como foram pintadas).
-    private static final float HEAT_STRENGTH = 0.85F;
+    // Opacidade máxima da textura quente (1.0 = substitui totalmente a original).
+    private static final float HEAT_ALPHA_MAX = 0.95F;
     // O modelo quente "incha" um pouco para não brigar com o original.
     private static final float HEAT_MODEL_SCALE = 1.003F;
     private static final float HEAT_UP_RATE = 0.12F;
@@ -397,16 +398,18 @@ public class AtomicCasingRenderer
             float rotY,
             float red,
             float green,
-            float blue
+            float blue,
+            float alpha
     ) {
     }
 
     /**
      * Brilho de calor nas bobinas que estão recebendo energia.
-     * Por cima da bobina é desenhado o modelo "quente" (texturas *_hot.png),
-     * em luz máxima e somado à imagem original: preto ou transparente não
-     * brilha, e o resto aparece com as cores pintadas. O calor sobe e desce
-     * de forma gradual e pulsa levemente.
+     * Só as peças que esquentam (bobinas, fios e centro) têm um modelo
+     * "quente" (texturas *_hot.png), desenhado em luz máxima por cima do
+     * original. Conforme o calor sobe, a textura quente vai substituindo a
+     * original; o corpo, a porta e os suportes nunca mudam. O calor sobe e
+     * desce de forma gradual e pulsa levemente.
      */
     private void renderCoilHeat(
             AtomicCasingBlockEntity blockEntity,
@@ -472,11 +475,12 @@ public class AtomicCasingRenderer
                                     + coilPos.hashCode() * 0.37F
                     );
 
-            // pouco calor: tom avermelhado; muito calor: cores como pintadas
-            float intensity = heat * pulse * HEAT_STRENGTH;
-            float red = intensity;
-            float green = intensity * Mth.lerp(heat, 0.55F, 1.0F);
-            float blue = intensity * Mth.lerp(heat, 0.35F, 1.0F);
+            // pouco calor: transparente e avermelhado; muito calor: como pintado
+            float alpha = Mth.clamp(heat * 1.15F, 0F, 1F) * HEAT_ALPHA_MAX;
+            float brightness = 0.88F + 0.12F * (pulse - 0.85F) / 0.15F;
+            float red = brightness;
+            float green = brightness * Mth.lerp(heat, 0.75F, 1.0F);
+            float blue = brightness * Mth.lerp(heat, 0.55F, 1.0F);
 
             Direction facing = coilFacing(state);
 
@@ -489,7 +493,8 @@ public class AtomicCasingRenderer
                     rotationY(facing),
                     red,
                     green,
-                    blue
+                    blue,
+                    alpha
             ));
         }
 
@@ -552,19 +557,58 @@ public class AtomicCasingRenderer
                         ModelData.EMPTY,
                         null
                 )) {
-                    consumer.putBulkData(
+                    putHotQuad(
+                            consumer,
                             pose,
                             quad,
                             coil.red(),
                             coil.green(),
                             coil.blue(),
-                            LightTexture.FULL_BRIGHT,
-                            OverlayTexture.NO_OVERLAY
+                            coil.alpha()
                     );
                 }
             }
 
             poseStack.popPose();
+        }
+    }
+
+    /** Escreve a face com cor e transparência (putBulkData não tem alfa). */
+    private static void putHotQuad(
+            VertexConsumer consumer,
+            PoseStack.Pose pose,
+            BakedQuad quad,
+            float red,
+            float green,
+            float blue,
+            float alpha
+    ) {
+        int[] data = quad.getVertices();
+        Vec3i normal = quad.getDirection().getNormal();
+
+        for (int i = 0; i < 4; i++) {
+            int o = i * 8;
+
+            consumer.vertex(
+                            pose.pose(),
+                            Float.intBitsToFloat(data[o]),
+                            Float.intBitsToFloat(data[o + 1]),
+                            Float.intBitsToFloat(data[o + 2])
+                    )
+                    .color(red, green, blue, alpha)
+                    .uv(
+                            Float.intBitsToFloat(data[o + 4]),
+                            Float.intBitsToFloat(data[o + 5])
+                    )
+                    .overlayCoords(OverlayTexture.NO_OVERLAY)
+                    .uv2(LightTexture.FULL_BRIGHT)
+                    .normal(
+                            pose.normal(),
+                            normal.getX(),
+                            normal.getY(),
+                            normal.getZ()
+                    )
+                    .endVertex();
         }
     }
 

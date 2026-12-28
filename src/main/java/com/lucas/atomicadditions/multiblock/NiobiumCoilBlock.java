@@ -29,13 +29,13 @@ public class NiobiumCoilBlock extends Block {
             BlockStateProperties.FACING;
 
     private static final VoxelShape SHAPE_Y =
-            Block.box(2.0D, 0.0D, 2.0D, 14.0D, 16.0D, 14.0D);
+            Block.box(4.0D, 0.0D, 4.0D, 12.0D, 16.0D, 12.0D);
 
     private static final VoxelShape SHAPE_X =
-            Block.box(0.0D, 2.0D, 2.0D, 16.0D, 14.0D, 14.0D);
+            Block.box(0.0D, 4.0D, 4.0D, 16.0D, 12.0D, 12.0D);
 
     private static final VoxelShape SHAPE_Z =
-            Block.box(2.0D, 2.0D, 0.0D, 14.0D, 14.0D, 16.0D);
+            Block.box(4.0D, 4.0D, 0.0D, 12.0D, 12.0D, 16.0D);
 
     public NiobiumCoilBlock(
             BlockBehaviour.Properties properties

@@ -35,7 +35,8 @@ public class AtomicRenderTypes extends RenderType {
 
     /**
      * Desenha o modelo quente com a textura do atlas de blocos, em luz
-     * máxima e somando ao que já está na tela (preto não soma nada).
+     * máxima, com transparência: conforme o calor sobe, a textura quente
+     * vai substituindo a original (sem somar cores por cima dela).
      */
     public static final RenderType COIL_HEAT = create(
             "atomicadditions_coil_heat",
@@ -47,8 +48,7 @@ public class AtomicRenderTypes extends RenderType {
             RenderType.CompositeState.builder()
                     .setShaderState(RENDERTYPE_EYES_SHADER)
                     .setTextureState(BLOCK_SHEET)
-                    .setTransparencyState(LIGHTNING_TRANSPARENCY)
-                    .setCullState(NO_CULL)
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false)
     );
