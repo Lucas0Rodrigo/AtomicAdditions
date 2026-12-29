@@ -14,6 +14,8 @@ public final class AtomicConfig {
     public static final ForgeConfigSpec.IntValue
             NIOBIUM_COIL_ENERGY_REDUCTION;
 
+    public static final ForgeConfigSpec.BooleanValue HEAT_EFFECT;
+
     static {
         ForgeConfigSpec.Builder builder =
                 new ForgeConfigSpec.Builder();
@@ -37,12 +39,31 @@ public final class AtomicConfig {
                         MAX_NIOBIUM_REDUCTION_PERCENT
                 );
 
+        HEAT_EFFECT =
+                builder.comment(
+                        "Mostra o brilho de calor nas bobinas (do Mekanism e de Nióbio)",
+                        "enquanto o AMR está executando uma receita.",
+                        "É só visual. Desligue se preferir sem o efeito."
+                ).define(
+                        "heatEffect",
+                        true
+                );
+
         builder.pop();
 
         SPEC = builder.build();
     }
 
     private AtomicConfig() {
+    }
+
+    /** Brilho de calor ligado? (padrão: sim) */
+    public static boolean heatEffectEnabled() {
+        try {
+            return HEAT_EFFECT.get();
+        } catch (IllegalStateException exception) {
+            return true;
+        }
     }
 
     /** Fração de redução (0.0 a 0.75), sempre limitada pelo teto. */

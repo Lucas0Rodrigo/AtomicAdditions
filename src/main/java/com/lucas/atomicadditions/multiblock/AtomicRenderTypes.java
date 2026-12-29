@@ -49,6 +49,7 @@ public class AtomicRenderTypes extends RenderType {
                     .setShaderState(RENDERTYPE_EYES_SHADER)
                     .setTextureState(BLOCK_SHEET)
                     .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setLayeringState(POLYGON_OFFSET_LAYERING)
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false)
     );

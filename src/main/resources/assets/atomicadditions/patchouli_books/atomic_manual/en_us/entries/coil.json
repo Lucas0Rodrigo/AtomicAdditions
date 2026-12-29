@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Coils that are receiving energy glow with heat, whether they are Mekanism's or Niobium."
+      "text": "While the AMR is running a recipe, coils that are receiving energy glow with heat, whether they are Mekanism's or Niobium. They cool down when the AMR stops. This effect can be turned off in the config file."
     }
   ]
 }

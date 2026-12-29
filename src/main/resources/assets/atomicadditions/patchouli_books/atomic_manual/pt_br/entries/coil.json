@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Bobinas que estão recebendo energia brilham de calor, sejam as do Mekanism ou as de Nióbio."
+      "text": "Enquanto o RMA executa uma receita, as bobinas que recebem energia brilham de calor, sejam as do Mekanism ou as de Nióbio. Elas esfriam quando o RMA para. Esse efeito pode ser desligado no arquivo de config."
     }
   ]
 }

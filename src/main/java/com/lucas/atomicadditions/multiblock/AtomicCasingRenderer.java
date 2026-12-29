@@ -29,6 +29,7 @@ import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.core.Vec3i;
+import com.lucas.atomicadditions.AtomicConfig;
 
 public class AtomicCasingRenderer
         implements BlockEntityRenderer<AtomicCasingBlockEntity> {
@@ -36,8 +37,9 @@ public class AtomicCasingRenderer
     // ---- Brilho de calor das bobinas (ajuste aqui conforme os prints) ----
     // Opacidade máxima da textura quente (1.0 = substitui totalmente a original).
     private static final float HEAT_ALPHA_MAX = 0.95F;
-    // O modelo quente "incha" um pouco para não brigar com o original.
-    private static final float HEAT_MODEL_SCALE = 1.003F;
+    // Cada face quente é afastada um pouco do modelo original (em blocos),
+    // para as duas texturas não brigarem pela mesma profundidade.
+    private static final float HEAT_NORMAL_OFFSET = 0.004F;
     private static final float HEAT_UP_RATE = 0.12F;
     private static final float HEAT_DOWN_RATE = 0.04F;
     private static final float HEAT_PULSE_SPEED = 0.25F;
@@ -420,7 +422,9 @@ public class AtomicCasingRenderer
     ) {
         Level level = blockEntity.getLevel();
 
-        if (level == null || multiblock.coils.isEmpty()) {
+        if (level == null
+                || multiblock.coils.isEmpty()
+                || !AtomicConfig.heatEffectEnabled()) {
             return;
         }
 
@@ -442,7 +446,7 @@ public class AtomicCasingRenderer
 
         for (BlockPos coilPos : multiblock.coils) {
             boolean energized =
-                    multiblock.energizedCoils.contains(coilPos);
+                    multiblock.heatedCoils.contains(coilPos);
 
             float heat =
                     multiblock.coilHeat.getOrDefault(coilPos, 0F);
@@ -538,11 +542,6 @@ public class AtomicCasingRenderer
             poseStack.translate(0.5D, 0.5D, 0.5D);
             poseStack.mulPose(Axis.YP.rotationDegrees(-coil.rotY()));
             poseStack.mulPose(Axis.XP.rotationDegrees(-coil.rotX()));
-            poseStack.scale(
-                    HEAT_MODEL_SCALE,
-                    HEAT_MODEL_SCALE,
-                    HEAT_MODEL_SCALE
-            );
             poseStack.translate(-0.5D, -0.5D, -0.5D);
 
             PoseStack.Pose pose = poseStack.last();
@@ -591,9 +590,12 @@ public class AtomicCasingRenderer
 
             consumer.vertex(
                             pose.pose(),
-                            Float.intBitsToFloat(data[o]),
-                            Float.intBitsToFloat(data[o + 1]),
+                            Float.intBitsToFloat(data[o])
+                                    + normal.getX() * HEAT_NORMAL_OFFSET,
+                            Float.intBitsToFloat(data[o + 1])
+                                    + normal.getY() * HEAT_NORMAL_OFFSET,
                             Float.intBitsToFloat(data[o + 2])
+                                    + normal.getZ() * HEAT_NORMAL_OFFSET
                     )
                     .color(red, green, blue, alpha)
                     .uv(

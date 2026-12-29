@@ -58,6 +58,13 @@ public class AtomicMultiblockData
     public final Set<BlockPos> energizedCoils =
             new HashSet<>();
 
+    /**
+     * Bobinas que devem aparecer quentes: recebendo energia E com o AMR
+     * executando uma receita neste tick (sincronizado com o cliente).
+     */
+    public final Set<BlockPos> heatedCoils =
+            new HashSet<>();
+
     // Só no cliente: calor atual de cada bobina (0 a 1) para o brilho.
     public final Map<BlockPos, Float> coilHeat =
             new HashMap<>();
@@ -240,6 +247,8 @@ public class AtomicMultiblockData
             operatingAdvancementSent = false;
             tariffAdvancementSent = false;
 
+            heatedCoils.clear();
+
             updateRenderData();
 
             return true;
@@ -256,6 +265,9 @@ public class AtomicMultiblockData
         }
 
         updateCoilState(world);
+
+        // Só esquenta se uma receita avançar neste tick (mais abaixo).
+        heatedCoils.clear();
 
         GasStack stack1 =
                 inputTank1.getStack();
@@ -400,6 +412,8 @@ public class AtomicMultiblockData
 
         lastProcessed =
                 actualProcessable;
+
+        heatedCoils.addAll(energizedCoils);
 
         if (!operatingAdvancementSent) {
             operatingAdvancementSent = true;
@@ -636,17 +650,17 @@ public class AtomicMultiblockData
                 coilList
         );
 
-        ListTag energizedList = new ListTag();
+        ListTag heatedList = new ListTag();
 
-        for (BlockPos pos : energizedCoils) {
-            energizedList.add(
+        for (BlockPos pos : heatedCoils) {
+            heatedList.add(
                     NbtUtils.writeBlockPos(pos)
             );
         }
 
         tag.put(
-                "amr_energized_coils",
-                energizedList
+                "amr_heated_coils",
+                heatedList
         );
     }
 
@@ -715,21 +729,21 @@ public class AtomicMultiblockData
             );
         }
 
-        energizedCoils.clear();
+        heatedCoils.clear();
 
-        ListTag energizedList =
+        ListTag heatedList =
                 tag.getList(
-                        "amr_energized_coils",
+                        "amr_heated_coils",
                         Tag.TAG_COMPOUND
                 );
 
         for (int i = 0;
-             i < energizedList.size();
+             i < heatedList.size();
              i++) {
 
-            energizedCoils.add(
+            heatedCoils.add(
                     NbtUtils.readBlockPos(
-                            energizedList.getCompound(i)
+                            heatedList.getCompound(i)
                     )
             );
         }

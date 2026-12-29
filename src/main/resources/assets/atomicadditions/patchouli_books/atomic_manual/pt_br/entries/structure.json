@@ -11,6 +11,86 @@
     {
       "type": "patchouli:text",
       "text": "O interior deve ficar vazio, exceto por $(item)Bobinas Supercarregadas$() do Mekanism.$(br2)Toda bobina precisa estar logo atrás de uma Porta. Uma bobina sem Porta atrás impede a estrutura de se formar."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Exemplo de RMA",
+      "multiblock": {
+        "pattern": [
+          [
+            "__CCC__",
+            "_CCCCC_",
+            "CCCCCCC",
+            "CCCCCCC",
+            "CCCCCCC",
+            "_CCCCC_",
+            "__CCC__"
+          ],
+          [
+            "_CCCCC_",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "_CCCCC_"
+          ],
+          [
+            "CCCCCCC",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "CCCCCCC"
+          ],
+          [
+            "CCCPCCC",
+            "C  K  C",
+            "C     C",
+            "PK   KP",
+            "C     C",
+            "C  K  C",
+            "CCCPCCC"
+          ],
+          [
+            "CCCCCCC",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "CCCCCCC"
+          ],
+          [
+            "_CCCCC_",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "_CCCCC_"
+          ],
+          [
+            "__CCC__",
+            "_CCCCC_",
+            "CCCCCCC",
+            "CCC0CCC",
+            "CCCCCCC",
+            "_CCCCC_",
+            "__CCC__"
+          ]
+        ],
+        "mapping": {
+          "C": "atomicadditions:casing",
+          "P": "atomicadditions:casing_port",
+          "K": "mekanism:supercharged_coil",
+          "0": "atomicadditions:casing"
+        },
+        "symmetrical": true
+      },
+      "enable_visualize": true,
+      "text": "Um RMA 7x7x7 válido com 4 Portas, cada uma com uma Supercharged Coil logo atrás. Os cantos de cada face podem ficar vazios. Use o botão de visualizar para ver no mundo."
     }
   ],
   "advancement": "atomicadditions:engineering"
