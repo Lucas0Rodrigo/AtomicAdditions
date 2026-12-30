@@ -16,9 +16,9 @@
           [
             "__CCC__",
             "_CCCCC_",
-            "CCCCCCC",
-            "CCCCCCC",
-            "CCCCCCC",
+            "CCGGGCC",
+            "CCGGGCC",
+            "CCGGGCC",
             "_CCCCC_",
             "__CCC__"
           ],
@@ -32,31 +32,31 @@
             "_CCCCC_"
           ],
           [
-            "CCCCCCC",
+            "CCGGGCC",
             "C     C",
+            "G     G",
+            "G     G",
+            "G     G",
             "C     C",
-            "C     C",
-            "C     C",
-            "C     C",
-            "CCCCCCC"
+            "CCGGGCC"
           ],
           [
-            "CCCPCCC",
+            "CCGPGCC",
             "C  K  C",
-            "C     C",
+            "G     G",
             "PK   KP",
-            "C     C",
+            "G     G",
             "C  K  C",
-            "CCCPCCC"
+            "CCGPGCC"
           ],
           [
-            "CCCCCCC",
+            "CCGGGCC",
             "C     C",
+            "G     G",
+            "G     G",
+            "G     G",
             "C     C",
-            "C     C",
-            "C     C",
-            "C     C",
-            "CCCCCCC"
+            "CCGGGCC"
           ],
           [
             "_CCCCC_",
@@ -70,23 +70,51 @@
           [
             "__CCC__",
             "_CCCCC_",
-            "CCCCCCC",
-            "CCC0CCC",
-            "CCCCCCC",
+            "CCGGGCC",
+            "CCG0GCC",
+            "CCGGGCC",
             "_CCCCC_",
             "__CCC__"
+          ],
+          [
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______"
+          ],
+          [
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______"
+          ],
+          [
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______",
+            "_______"
           ]
         ],
         "mapping": {
           "C": "atomicadditions:casing",
           "P": "atomicadditions:casing_port",
           "K": "mekanism:supercharged_coil",
-          "0": "atomicadditions:casing"
+          "G": "mekanism:structural_glass",
+          "0": "mekanism:structural_glass"
         },
         "symmetrical": true
       },
       "enable_visualize": true,
-      "text": "Um RMA 7x7x7 válido com 4 Portas, cada uma com uma Supercharged Coil logo atrás. Os cantos de cada face podem ficar vazios. Use o botão de visualizar para ver no mundo."
+      "text": "Um RMA 7x7x7 válido com 4 Portas, cada uma com uma Supercharged Coil logo atrás. O centro de cada face usa o Vidro Estrutural do Mekanism para você ver o interior; Revestimento também serve ali. Os cantos de cada face podem ficar vazios. Use o botão de visualizar para ver no mundo."
     },
     {
       "type": "patchouli:text",
