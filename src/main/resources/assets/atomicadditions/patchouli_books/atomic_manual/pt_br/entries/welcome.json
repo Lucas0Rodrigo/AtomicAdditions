@@ -9,6 +9,86 @@
       "text": "Bem-vindo ao $(thing)Atomic Additions$(). Este mod adiciona o $(thing)Reprocessador Material Atômico$() (RMA), um multiblock que funde dois gases atômicos em um terceiro.$(br2)O objetivo é produzir $(thing)Tântalo$() e $(thing)Rênio$(), e usá-los para multiplicar os fragmentos que você obtém dos cristais no processamento de minérios do Mekanism."
     },
     {
+      "type": "patchouli:multiblock",
+      "name": "Exemplo de RMA",
+      "multiblock": {
+        "pattern": [
+          [
+            "__CCC__",
+            "_CCCCC_",
+            "CCCCCCC",
+            "CCCCCCC",
+            "CCCCCCC",
+            "_CCCCC_",
+            "__CCC__"
+          ],
+          [
+            "_CCCCC_",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "_CCCCC_"
+          ],
+          [
+            "CCCCCCC",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "CCCCCCC"
+          ],
+          [
+            "CCCPCCC",
+            "C  K  C",
+            "C     C",
+            "PK   KP",
+            "C     C",
+            "C  K  C",
+            "CCCPCCC"
+          ],
+          [
+            "CCCCCCC",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "CCCCCCC"
+          ],
+          [
+            "_CCCCC_",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "C     C",
+            "_CCCCC_"
+          ],
+          [
+            "__CCC__",
+            "_CCCCC_",
+            "CCCCCCC",
+            "CCC0CCC",
+            "CCCCCCC",
+            "_CCCCC_",
+            "__CCC__"
+          ]
+        ],
+        "mapping": {
+          "C": "atomicadditions:casing",
+          "P": "atomicadditions:casing_port",
+          "K": "mekanism:supercharged_coil",
+          "0": "atomicadditions:casing"
+        },
+        "symmetrical": true
+      },
+      "enable_visualize": true,
+      "text": "Um RMA 7x7x7 válido com 4 Portas, cada uma com uma Supercharged Coil logo atrás. Os cantos de cada face podem ficar vazios. Use o botão de visualizar para ver no mundo."
+    },
+    {
       "type": "patchouli:text",
       "text": "Novas entradas são liberadas conforme você avança. Veja suas conquistas para saber o que vem a seguir."
     }

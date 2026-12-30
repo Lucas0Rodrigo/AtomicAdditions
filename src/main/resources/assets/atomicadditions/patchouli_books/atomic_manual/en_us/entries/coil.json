@@ -10,6 +10,22 @@
       "text": "The $(thing)Niobium Coil$() is a Supercharged Coil infused with Niobium gas. It can take the place of a Supercharged Coil inside the AMR and makes every recipe cost less energy.$(br2)Make it in the $(item)Pressurized Reaction Chamber$(): 1 Supercharged Coil + 1,000 mB Niobium + 1,000 mB water. It takes 200 ticks."
     },
     {
+      "type": "patchouli:multiblock",
+      "name": "Niobium Coil",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ]
+        ],
+        "mapping": {
+          "0": "atomicadditions:niobium_coil"
+        }
+      },
+      "enable_visualize": false,
+      "text": "Placed inside the AMR, behind a Port."
+    },
+    {
       "type": "patchouli:text",
       "text": "A coil only counts while energy is flowing in through the Port right behind it. A coil whose Port gets no energy is just sitting there.$(br2)The reduction is proportional: by default, with every coil made of Niobium and powered, each recipe costs 25% less energy. The limit is 75% and can be set in the config file.$(br2)Example: 4 coils, 2 of them Niobium and powered, gives 12.5% less. If only one of them is powered, 6.25%."
     },

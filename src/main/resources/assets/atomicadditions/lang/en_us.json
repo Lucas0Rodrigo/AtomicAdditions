@@ -55,5 +55,9 @@
 
   "block.atomicadditions.niobium_coil": "Niobium Coil",
   "advancements.atomicadditions.reduced_tariff.title": "Reduced Tariff",
-  "advancements.atomicadditions.reduced_tariff.desc": "Run the AMR with a powered Niobium Coil and pay less energy per recipe."
+  "advancements.atomicadditions.reduced_tariff.desc": "Run the AMR with a powered Niobium Coil and pay less energy per recipe.",
+
+  "description.atomicadditions.casing": "Wall and frame of the Atomic Material Reprocessor (AMR), a 7x7x7 multiblock. The corners of each face can stay empty.",
+  "description.atomicadditions.casing_port": "Connects the AMR to the world. Sneak + right-click to switch between Input and Output. Input Ports take in energy and gas, and energy only enters through a Port that has a coil right behind it.",
+  "description.atomicadditions.niobium_coil": "Takes the place of a Supercharged Coil inside the AMR. While its Port is receiving energy, it reduces the energy each recipe costs (25% by default when every coil is Niobium)."
 }

@@ -49,6 +49,8 @@ import org.slf4j.Logger;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
+import com.lucas.atomicadditions.item.AtomicBlockItem;
+import net.minecraft.world.item.Rarity;
 
 @Mod(AtomicAdditions.MODID)
 public class AtomicAdditions {
@@ -148,27 +150,30 @@ public class AtomicAdditions {
     public static final RegistryObject<Item> CASING_ITEM =
             ITEMS.register(
                     "casing",
-                    () -> new BlockItem(
+                    () -> new AtomicBlockItem(
                             CASING.get(),
-                            new Item.Properties()
+                            new Item.Properties(),
+                            "casing"
                     )
             );
 
     public static final RegistryObject<Item> CASING_PORT_ITEM =
             ITEMS.register(
                     "casing_port",
-                    () -> new BlockItem(
+                    () -> new AtomicBlockItem(
                             CASING_PORT.get(),
-                            new Item.Properties()
+                            new Item.Properties(),
+                            "casing_port"
                     )
             );
 
     public static final RegistryObject<Item> NIOBIUM_COIL_ITEM =
             ITEMS.register(
                     "niobium_coil",
-                    () -> new BlockItem(
+                    () -> new AtomicBlockItem(
                             NIOBIUM_COIL.get(),
-                            new Item.Properties()
+                            new Item.Properties().rarity(Rarity.EPIC),
+                            "niobium_coil"
                     )
             );
 

@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.Level;
 
 /**
  * Bobina de Nióbio: pode ser usada no lugar da Supercharged Coil
@@ -62,6 +63,36 @@ public class NiobiumCoilBlock extends Block {
                 FACING,
                 context.getClickedFace()
         );
+    }
+
+    /**
+     * Igual à Supercharged Coil do Mekanism: ao ser quebrada, a estrutura
+     * precisa ser revalidada. A bobina fica logo atrás de uma Porta, então
+     * basta avisar o AMR a que essa Porta pertence.
+     */
+    @Override
+    public void onRemove(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            BlockState newState,
+            boolean isMoving
+    ) {
+        if (!level.isClientSide() && !state.is(newState.getBlock())) {
+            for (Direction direction : Direction.values()) {
+                if (level.getBlockEntity(pos.relative(direction))
+                        instanceof AtomicPortBlockEntity port) {
+
+                    AtomicMultiblockData data = port.getMultiblock();
+
+                    if (data != null) {
+                        data.recheckStructure = true;
+                    }
+                }
+            }
+        }
+
+        super.onRemove(state, level, pos, newState, isMoving);
     }
 
     @Override
