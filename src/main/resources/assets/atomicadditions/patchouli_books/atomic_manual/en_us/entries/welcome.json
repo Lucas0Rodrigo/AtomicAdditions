@@ -15,84 +15,66 @@
         "pattern": [
           [
             "__CCC__",
-            "_CCCCC_",
-            "CCGGGCC",
-            "CCGGGCC",
-            "CCGGGCC",
-            "_CCCCC_",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGGGGGC",
+            "CGGGGGC",
+            "_CGGGC_",
             "__CCC__"
           ],
           [
-            "_CCCCC_",
+            "_CGGGC_",
             "C     C",
+            "G     G",
+            "G     G",
+            "G     G",
             "C     C",
-            "C     C",
-            "C     C",
-            "C     C",
-            "_CCCCC_"
+            "_CGGGC_"
           ],
           [
-            "CCGGGCC",
-            "C     C",
+            "CGGGGGC",
             "G     G",
             "G     G",
             "G     G",
-            "C     C",
-            "CCGGGCC"
+            "G     G",
+            "G     G",
+            "CGGGGGC"
           ],
           [
-            "CCGPGCC",
-            "C  K  C",
+            "CGGPGGC",
+            "G  K  G",
             "G     G",
             "PK   KP",
             "G     G",
-            "C  K  C",
-            "CCGPGCC"
+            "G  K  G",
+            "CGGPGGC"
           ],
           [
-            "CCGGGCC",
-            "C     C",
+            "CGGGGGC",
             "G     G",
             "G     G",
             "G     G",
-            "C     C",
-            "CCGGGCC"
+            "G     G",
+            "G     G",
+            "CGGGGGC"
           ],
           [
-            "_CCCCC_",
+            "_CGGGC_",
             "C     C",
+            "G     G",
+            "G     G",
+            "G     G",
             "C     C",
-            "C     C",
-            "C     C",
-            "C     C",
-            "_CCCCC_"
+            "_CGGGC_"
           ],
           [
             "__CCC__",
-            "_CCCCC_",
-            "CCGGGCC",
-            "CCG0GCC",
-            "CCGGGCC",
-            "_CCCCC_",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGG0GGC",
+            "CGGGGGC",
+            "_CGGGC_",
             "__CCC__"
-          ],
-          [
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______"
-          ],
-          [
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______"
           ],
           [
             "_______",
@@ -114,7 +96,7 @@
         "symmetrical": true
       },
       "enable_visualize": true,
-      "text": "A valid 7x7x7 AMR with 4 Ports, each with a Supercharged Coil right behind it. The centre of each face uses Mekanism's Structural Glass so you can see inside; Casing works there too. The corners of each face can stay empty. Use the visualize button to see it in the world."
+      "text": "A valid 7x7x7 AMR with 4 Ports, each with a Supercharged Coil right behind it. Inside the Casing ring, each face uses Mekanism's Structural Glass so you can see in; Casing works there too. Use the visualize button to see it in the world."
     },
     {
       "type": "patchouli:text",

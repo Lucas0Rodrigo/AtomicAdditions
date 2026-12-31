@@ -15,84 +15,66 @@
         "pattern": [
           [
             "__CCC__",
-            "_CCCCC_",
-            "CCGGGCC",
-            "CCGGGCC",
-            "CCGGGCC",
-            "_CCCCC_",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGGGGGC",
+            "CGGGGGC",
+            "_CGGGC_",
             "__CCC__"
           ],
           [
-            "_CCCCC_",
+            "_CGGGC_",
             "C     C",
+            "G     G",
+            "G     G",
+            "G     G",
             "C     C",
-            "C     C",
-            "C     C",
-            "C     C",
-            "_CCCCC_"
+            "_CGGGC_"
           ],
           [
-            "CCGGGCC",
-            "C     C",
+            "CGGGGGC",
             "G     G",
             "G     G",
             "G     G",
-            "C     C",
-            "CCGGGCC"
+            "G     G",
+            "G     G",
+            "CGGGGGC"
           ],
           [
-            "CCGPGCC",
-            "C  K  C",
+            "CGGPGGC",
+            "G  K  G",
             "G     G",
             "PK   KP",
             "G     G",
-            "C  K  C",
-            "CCGPGCC"
+            "G  K  G",
+            "CGGPGGC"
           ],
           [
-            "CCGGGCC",
-            "C     C",
+            "CGGGGGC",
             "G     G",
             "G     G",
             "G     G",
-            "C     C",
-            "CCGGGCC"
+            "G     G",
+            "G     G",
+            "CGGGGGC"
           ],
           [
-            "_CCCCC_",
+            "_CGGGC_",
             "C     C",
+            "G     G",
+            "G     G",
+            "G     G",
             "C     C",
-            "C     C",
-            "C     C",
-            "C     C",
-            "_CCCCC_"
+            "_CGGGC_"
           ],
           [
             "__CCC__",
-            "_CCCCC_",
-            "CCGGGCC",
-            "CCG0GCC",
-            "CCGGGCC",
-            "_CCCCC_",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGG0GGC",
+            "CGGGGGC",
+            "_CGGGC_",
             "__CCC__"
-          ],
-          [
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______"
-          ],
-          [
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______"
           ],
           [
             "_______",
@@ -114,7 +96,7 @@
         "symmetrical": true
       },
       "enable_visualize": true,
-      "text": "Um RMA 7x7x7 válido com 4 Portas, cada uma com uma Supercharged Coil logo atrás. O centro de cada face usa o Vidro Estrutural do Mekanism para você ver o interior; Revestimento também serve ali. Os cantos de cada face podem ficar vazios. Use o botão de visualizar para ver no mundo."
+      "text": "Um RMA 7x7x7 válido com 4 Portas, cada uma com uma Supercharged Coil logo atrás. Dentro do anel de Revestimento, cada face usa o Vidro Estrutural do Mekanism para ver o interior; Revestimento também serve ali. Use o botão de visualizar para ver no mundo."
     },
     {
       "type": "patchouli:text",
