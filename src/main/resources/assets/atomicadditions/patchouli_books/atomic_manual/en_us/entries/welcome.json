@@ -10,14 +10,14 @@
     },
     {
       "type": "patchouli:multiblock",
-      "name": "AMR example",
+      "name": "\u00a75AMR\u00a7r Example",
       "multiblock": {
         "pattern": [
           [
             "__CCC__",
             "_CGGGC_",
             "CGGGGGC",
-            "CGGGGGC",
+            "CGGPGGC",
             "CGGGGGC",
             "_CGGGC_",
             "__CCC__"
@@ -26,7 +26,7 @@
             "_CGGGC_",
             "C     C",
             "G     G",
-            "G     G",
+            "G  U  G",
             "G     G",
             "C     C",
             "_CGGGC_"
@@ -44,9 +44,9 @@
             "CGGPGGC",
             "G  K  G",
             "G     G",
-            "PK   KP",
+            "PL   MP",
             "G     G",
-            "G  K  G",
+            "G  N  G",
             "CGGPGGC"
           ],
           [
@@ -62,7 +62,7 @@
             "_CGGGC_",
             "C     C",
             "G     G",
-            "G     G",
+            "G  D  G",
             "G     G",
             "C     C",
             "_CGGGC_"
@@ -89,14 +89,18 @@
         "mapping": {
           "C": "atomicadditions:casing",
           "P": "atomicadditions:casing_port",
-          "K": "mekanism:supercharged_coil",
+          "0": "atomicadditions:casing_port",
           "G": "mekanism:structural_glass",
-          "0": "mekanism:structural_glass"
+          "K": "mekanism:supercharged_coil[facing=west]",
+          "L": "mekanism:supercharged_coil[facing=north]",
+          "M": "mekanism:supercharged_coil[facing=south]",
+          "N": "mekanism:supercharged_coil[facing=east]",
+          "U": "mekanism:supercharged_coil[facing=up]",
+          "D": "mekanism:supercharged_coil[facing=down]"
         },
         "symmetrical": true
       },
-      "enable_visualize": true,
-      "text": "A valid 7x7x7 AMR with 4 Ports, each with a Supercharged Coil right behind it. Inside the Casing ring, each face uses Mekanism's Structural Glass so you can see in; Casing works there too. Use the visualize button to see it in the world."
+      "enable_visualize": true
     },
     {
       "type": "patchouli:text",
