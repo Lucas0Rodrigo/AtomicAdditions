@@ -16,8 +16,8 @@ An add-on for [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) 
 
 | Minecraft | Loader | Latest release | Source branch |
 |---|---|---|---|
-| 1.21.1 |
-| 1.20.1 |
+| 1.21.1 | NeoForge | 1.1.1 | [`1.21.1-1.1.1`](https://github.com/Lucas0Rodrigo/AtomicAdditions/tree/1.21.1-1.1.1) |
+| 1.20.1 | Forge | 1.1.0 | [`1.20.1-1.1.0`](https://github.com/Lucas0Rodrigo/AtomicAdditions/tree/1.20.1-1.1.0) |
 
 Requires **Mekanism**. The mod is in beta: compatibility with untested mods is not guaranteed. If you find a bug, please report what happened, how to reproduce it and which mods were involved.
 
