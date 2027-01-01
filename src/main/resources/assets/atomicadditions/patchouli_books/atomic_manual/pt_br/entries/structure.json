@@ -6,14 +6,14 @@
   "pages": [
     {
       "type": "patchouli:multiblock",
-      "name": "Exemplo de RMA",
+      "name": "Exemplo de \u00a75AMR\u00a7r",
       "multiblock": {
         "pattern": [
           [
             "__CCC__",
             "_CGGGC_",
             "CGGGGGC",
-            "CGGGGGC",
+            "CGGPGGC",
             "CGGGGGC",
             "_CGGGC_",
             "__CCC__"
@@ -22,7 +22,7 @@
             "_CGGGC_",
             "C     C",
             "G     G",
-            "G     G",
+            "G  U  G",
             "G     G",
             "C     C",
             "_CGGGC_"
@@ -40,9 +40,9 @@
             "CGGPGGC",
             "G  K  G",
             "G     G",
-            "PK   KP",
+            "PL   MP",
             "G     G",
-            "G  K  G",
+            "G  N  G",
             "CGGPGGC"
           ],
           [
@@ -58,7 +58,7 @@
             "_CGGGC_",
             "C     C",
             "G     G",
-            "G     G",
+            "G  D  G",
             "G     G",
             "C     C",
             "_CGGGC_"
@@ -85,22 +85,26 @@
         "mapping": {
           "C": "atomicadditions:casing",
           "P": "atomicadditions:casing_port",
-          "K": "mekanism:supercharged_coil",
+          "0": "atomicadditions:casing_port",
           "G": "mekanism:structural_glass",
-          "0": "mekanism:structural_glass"
+          "K": "mekanism:supercharged_coil[facing=west]",
+          "L": "mekanism:supercharged_coil[facing=north]",
+          "M": "mekanism:supercharged_coil[facing=south]",
+          "N": "mekanism:supercharged_coil[facing=east]",
+          "U": "mekanism:supercharged_coil[facing=up]",
+          "D": "mekanism:supercharged_coil[facing=down]"
         },
         "symmetrical": true
       },
-      "enable_visualize": true,
-      "text": "Um RMA 7x7x7 válido com 4 Portas, cada uma com uma Supercharged Coil logo atrás. Dentro do anel de Revestimento, cada face usa o Vidro Estrutural do Mekanism para ver o interior; Revestimento também serve ali. Use o botão de visualizar para ver no mundo."
+      "enable_visualize": true
     },
     {
       "type": "patchouli:text",
-      "text": "O RMA é um cubo oco de 7x7x7.$(br2)Cada face tem formato arredondado: os cantos podem ficar vazios, a borda externa precisa ser $(item)Revestimento do RMA$(), e a área interna pode ser Revestimento ou $(item)Portas do RMA$()."
+      "text": "O RMA é um cubo oco de 7x7x7.$(br2)Cada face tem formato arredondado. Os cantos podem ficar vazios e a borda externa deve ser $(item)Revestimento do RMA$().$(br2)As $(item)Portas do RMA$() só podem ficar no centro de cada face."
     },
     {
       "type": "patchouli:text",
-      "text": "O interior deve ficar vazio, exceto por $(item)Bobinas Supercarregadas$() do Mekanism.$(br2)Toda bobina precisa estar logo atrás de uma Porta. Uma bobina sem Porta atrás impede a estrutura de se formar."
+      "text": "O interior deve ficar vazio, exceto pelas $(item)Bobinas Supercarregadas$() ou Bobinas de Nióbio.$(br2)Cada bobina deve ficar diretamente atrás de uma Porta, voltada para ela.$(br2)Use o botão de visualizar na página anterior para ver o exemplo no mundo."
     }
   ],
   "advancement": "atomicadditions:engineering"
