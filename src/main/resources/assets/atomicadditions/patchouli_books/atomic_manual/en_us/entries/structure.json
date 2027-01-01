@@ -105,7 +105,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The inside must be empty except for Supercharged Coils or $(5)Niobium Coils$().$(br2)Each coil must sit directly behind a Port at the center of a face. Use the visualize button on the previous page to see the example in the world."
+      "text": "The inside must be empty except for $(5)Supercharged Coils$ or $(5)Niobium Coils$().$(br2)Each coil must sit directly behind a Port at the center of a face. Use the visualize button on the previous page to see the example in the world."
     }
   ],
   "advancement": "atomicadditions:engineering"
