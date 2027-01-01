@@ -10,6 +10,15 @@
       "multiblock": {
         "pattern": [
           [
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~"
+          ],
+          [
             "__CCC__",
             "_CGGGC_",
             "CGGGGGC",
@@ -74,16 +83,17 @@
           ]
         ],
         "mapping": {
+          "~": "ANY",
           "0": "atomicadditions:casing_port",
           "C": "atomicadditions:casing",
           "P": "atomicadditions:casing_port",
           "G": "mekanism:structural_glass",
-          "K": "mekanism:supercharged_coil[facing=west]",
-          "L": "mekanism:supercharged_coil[facing=north]",
-          "M": "mekanism:supercharged_coil[facing=south]",
-          "N": "mekanism:supercharged_coil[facing=east]",
-          "U": "mekanism:supercharged_coil[facing=up]",
-          "D": "mekanism:supercharged_coil[facing=down]"
+          "K": "mekanism:supercharged_coil[facing=east]",
+          "L": "mekanism:supercharged_coil[facing=south]",
+          "M": "mekanism:supercharged_coil[facing=north]",
+          "N": "mekanism:supercharged_coil[facing=west]",
+          "U": "mekanism:supercharged_coil[facing=down]",
+          "D": "mekanism:supercharged_coil[facing=up]"
         },
         "symmetrical": true
       },

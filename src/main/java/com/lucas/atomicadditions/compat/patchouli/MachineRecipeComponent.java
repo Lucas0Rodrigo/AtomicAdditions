@@ -13,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fml.ModList;
+import com.lucas.atomicadditions.integrations.jei.ManualJeiRenderer;
 import vazkii.patchouli.api.ICustomComponent;
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.IVariable;
@@ -46,6 +48,10 @@ public final class MachineRecipeComponent implements ICustomComponent {
         int ink = 0xFF000000 | context.getTextColor();
         centered(graphics, font, title, x + 50, y + 7, ink);
         graphics.fill(x + 4, y + 20, x + 96, y + 21, 0x8877634F);
+        if (ModList.get().isLoaded("jei") && ManualJeiRenderer.draw(recipe, graphics, x, y, mouseX, mouseY)) {
+            centered(graphics, font, caption, x + 50, y + 145, ink);
+            return;
+        }
         List<Layout> layouts = ManualRecipeNetwork.layouts(recipe);
         if (layouts.isEmpty()) {
             centered(graphics, font, missing, x + 50, y + 48, ink);

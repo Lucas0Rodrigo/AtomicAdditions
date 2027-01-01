@@ -40,6 +40,8 @@ public class AtomicMultiblockData
     private static final long ENERGY_CAPACITY =
             80_000_000L;
 
+    public static final double MAX_ENERGY_PER_FACE = 32_000_000D / 6D;
+
     public int renderInput1Color = -1;
     public int renderInput2Color = -1;
 
@@ -328,8 +330,9 @@ public class AtomicMultiblockData
             return true;
         }
 
+        double energyPerTick = MAX_ENERGY_PER_FACE * energizedCoils.size();
         double processableByEnergy =
-                energyContainer.getEnergy().doubleValue()
+                Math.min(energyContainer.getEnergy().doubleValue(), energyPerTick)
                         / totalEnergyPerRecipe;
 
         double processableByInput1 =
@@ -786,9 +789,6 @@ public class AtomicMultiblockData
     }
 
     public double getScaledProgress() {
-        return Math.min(
-                1,
-                processProgress
-        );
+        return Math.max(0D, Math.min(1D, processProgress));
     }
 }

@@ -10,6 +10,7 @@ import mekanism.api.IContentsListener;
 import mekanism.api.chemical.gas.Gas;
 import mekanism.api.chemical.gas.GasStack;
 import mekanism.api.chemical.gas.IGasTank;
+import mekanism.api.math.FloatingLong;
 import mekanism.common.capabilities.energy.MachineEnergyContainer;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
 import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
@@ -154,7 +155,8 @@ public class AtomicPortBlockEntity
 
                 var extracted =
                         energyContainer.extract(
-                                energy,
+                                FloatingLong.create(Math.min(energy.doubleValue(),
+                                        AtomicMultiblockData.MAX_ENERGY_PER_FACE)),
                                 Action.EXECUTE,
                                 AutomationType.INTERNAL
                         );

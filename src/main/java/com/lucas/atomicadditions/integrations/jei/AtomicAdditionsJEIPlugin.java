@@ -109,6 +109,7 @@ public class AtomicAdditionsJEIPlugin implements IModPlugin {
     public void onRuntimeAvailable(
             IJeiRuntime runtime
     ) {
+        ManualJeiRenderer.setRuntime(runtime);
         runtime.getIngredientManager().removeIngredientsAtRuntime(
                 VanillaTypes.ITEM_STACK,
                 List.of(new ItemStack(AtomicAdditions.ADVANCEMENT_ICON.get()))
@@ -168,6 +169,11 @@ public class AtomicAdditionsJEIPlugin implements IModPlugin {
                             activatedCrystals
                     );
         }
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        ManualJeiRenderer.clear();
     }
 
     @Override
