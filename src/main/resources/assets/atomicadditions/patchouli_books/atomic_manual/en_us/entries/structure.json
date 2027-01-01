@@ -78,10 +78,10 @@
           "C": "atomicadditions:casing",
           "P": "atomicadditions:casing_port",
           "G": "mekanism:structural_glass",
-          "K": "mekanism:supercharged_coil[facing=north]",
-          "L": "mekanism:supercharged_coil[facing=west]",
-          "M": "mekanism:supercharged_coil[facing=east]",
-          "N": "mekanism:supercharged_coil[facing=south]",
+          "K": "mekanism:supercharged_coil[facing=west]",
+          "L": "mekanism:supercharged_coil[facing=north]",
+          "M": "mekanism:supercharged_coil[facing=south]",
+          "N": "mekanism:supercharged_coil[facing=east]",
           "U": "mekanism:supercharged_coil[facing=up]",
           "D": "mekanism:supercharged_coil[facing=down]"
         },
@@ -91,11 +91,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "The AMR is a hollow 7x7x7 cube.$(br2)The corners may stay empty and the outer rim must be $(item)AMR Casing$(). $(item)AMR Ports$() may only be placed at the center of each face."
+      "text": "The AMR is a hollow 7x7x7 cube.$(br2)The corners may stay empty and the outer rim must be $(item)AMR Casing$(). $(item)AMR Ports$() may replace glass anywhere on a face, away from the edges."
     },
     {
       "type": "patchouli:text",
-      "text": "The inside must be empty except for Supercharged Coils or $(5)Niobium Coils$().$(br2)Each coil sits directly behind a Port. Use the visualize button on the previous page to see the example in the world."
+      "text": "The inside must be empty except for Supercharged Coils or $(5)Niobium Coils$().$(br2)Each coil must sit directly behind a Port at the center of a face. Use the visualize button on the previous page to see the example in the world."
     }
   ],
   "advancement": "atomicadditions:engineering"

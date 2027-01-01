@@ -29,13 +29,13 @@ public class AtomicValidator extends CuboidStructureValidator<AtomicMultiblockDa
     private static final VoxelCuboid BOUNDS = new VoxelCuboid(7, 7, 7);
 
     private static final byte[][] ALLOWED_GRID = {
-            {0, 0, 1, 1, 1, 0, 0},
-            {0, 1, 2, 2, 2, 1, 0},
+            {0, 1, 1, 1, 1, 1, 0},
             {1, 2, 2, 2, 2, 2, 1},
             {1, 2, 2, 2, 2, 2, 1},
             {1, 2, 2, 2, 2, 2, 1},
-            {0, 1, 2, 2, 2, 1, 0},
-            {0, 0, 1, 1, 1, 0, 0}
+            {1, 2, 2, 2, 2, 2, 1},
+            {1, 2, 2, 2, 2, 2, 1},
+            {0, 1, 1, 1, 1, 1, 0}
     };
 
     private static final Block SUPERCHARGED_COIL =
@@ -71,8 +71,7 @@ public class AtomicValidator extends CuboidStructureValidator<AtomicMultiblockDa
     }
 
     /**
-     * Ports can replace casing only at the center of one of the six faces.
-     * Check the position here because a casing type alone has no position.
+     * Ports can replace glass on a face. Edges and corners cannot hold ports.
      */
     @Override
     protected FormationResult validateFrame(
@@ -82,9 +81,10 @@ public class AtomicValidator extends CuboidStructureValidator<AtomicMultiblockDa
             CasingType type,
             boolean needsFrame
     ) {
-        if (state.is(AtomicAdditions.CASING_PORT.get()) && !isFaceCenter(pos)) {
+        if (state.is(AtomicAdditions.CASING_PORT.get())
+                && getStructureRequirement(pos) != StructureRequirement.OTHER) {
             return FormationResult.fail(Component.translatable(
-                    "validation.atomicadditions.port_center"
+                    "validation.atomicadditions.port_face"
             ));
         }
         return super.validateFrame(protocol, pos, state, type, needsFrame);
@@ -136,6 +136,9 @@ public class AtomicValidator extends CuboidStructureValidator<AtomicMultiblockDa
         Set<BlockPos> validCoils = new ObjectOpenHashSet<>();
 
         for (ValveData valve : structure.valves) {
+            if (!isFaceCenter(valve.location)) {
+                continue;
+            }
             BlockPos coilPos = valve.location.relative(valve.side.getOpposite());
             if (structure.internalLocations.contains(coilPos)) {
                 structure.addCoil(coilPos);
@@ -145,9 +148,7 @@ public class AtomicValidator extends CuboidStructureValidator<AtomicMultiblockDa
 
         if (structure.internalLocations.size() != validCoils.size()) {
             return FormationResult.fail(
-                    net.minecraft.network.chat.Component.literal(
-                            "Atomic Additions: Supercharged Coil desconectada de uma Port."
-                    )
+                    Component.translatable("validation.atomicadditions.coil_center")
             );
         }
 

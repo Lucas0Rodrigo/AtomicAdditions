@@ -45,7 +45,7 @@
         }
       },
       "enable_visualize": false,
-      "text": "Receives gas and energy or sends gas out. Place it at the center of a face."
+      "text": "Receives gas and energy or sends gas out. It can replace glass on a face, away from the edges."
     },
     {
       "type": "patchouli:crafting",

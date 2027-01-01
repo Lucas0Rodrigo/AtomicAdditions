@@ -45,7 +45,7 @@
         }
       },
       "enable_visualize": false,
-      "text": "Recebe gás e energia ou envia gás para fora. Coloque no centro de uma face."
+      "text": "Recebe gás e energia ou envia gás para fora. Pode substituir o vidro nas faces, longe das bordas."
     },
     {
       "type": "patchouli:crafting",

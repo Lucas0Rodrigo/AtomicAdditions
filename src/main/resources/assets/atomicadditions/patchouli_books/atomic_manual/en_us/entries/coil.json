@@ -32,7 +32,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A Niobium Coil replaces a Supercharged Coil in the AMR. It reduces energy use while its adjacent Port receives power.$(br2)The default reduction is 25% when all coils are powered Niobium Coils. The reduction scales with the number of powered Niobium Coils."
+      "text": "A Niobium Coil replaces a Supercharged Coil in the AMR. It reduces energy use while the Port directly in front of it, at the center of a face, receives power.$(br2)The default reduction is 25% when all coils are powered Niobium Coils. The reduction scales with the number of powered Niobium Coils."
     }
   ]
 }

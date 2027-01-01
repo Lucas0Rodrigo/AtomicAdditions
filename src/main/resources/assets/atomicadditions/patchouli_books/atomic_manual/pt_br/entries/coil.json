@@ -32,7 +32,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A Bobina de Nióbio substitui uma Supercharged Coil no RMA. Ela reduz o consumo de energia enquanto a Porta ao lado recebe energia.$(br2)A redução padrão é de 25% quando todas as bobinas são de Nióbio e recebem energia. A redução é proporcional à quantidade de bobinas de Nióbio alimentadas."
+      "text": "A Bobina de Nióbio substitui uma Supercharged Coil no RMA. Ela reduz o consumo de energia enquanto a Porta diretamente à sua frente, no centro de uma face, recebe energia.$(br2)A redução padrão é de 25% quando todas as bobinas são de Nióbio e recebem energia. A redução é proporcional à quantidade de bobinas de Nióbio alimentadas."
     }
   ]
 }

@@ -78,10 +78,10 @@
           "C": "atomicadditions:casing",
           "P": "atomicadditions:casing_port",
           "G": "mekanism:structural_glass",
-          "K": "mekanism:supercharged_coil[facing=north]",
-          "L": "mekanism:supercharged_coil[facing=west]",
-          "M": "mekanism:supercharged_coil[facing=east]",
-          "N": "mekanism:supercharged_coil[facing=south]",
+          "K": "mekanism:supercharged_coil[facing=west]",
+          "L": "mekanism:supercharged_coil[facing=north]",
+          "M": "mekanism:supercharged_coil[facing=south]",
+          "N": "mekanism:supercharged_coil[facing=east]",
           "U": "mekanism:supercharged_coil[facing=up]",
           "D": "mekanism:supercharged_coil[facing=down]"
         },
@@ -91,11 +91,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "O RMA é um cubo oco de 7x7x7.$(br2)Os cantos podem ficar vazios e a borda externa deve ser $(item)Revestimento do RMA$(). As $(item)Portas do RMA$() só podem ficar no centro de cada face."
+      "text": "O RMA é um cubo oco de 7x7x7.$(br2)Os cantos podem ficar vazios e a borda externa deve ser $(item)Revestimento do RMA$(). As $(item)Portas do RMA$() podem substituir o vidro nas faces, longe das bordas."
     },
     {
       "type": "patchouli:text",
-      "text": "O interior deve ficar vazio, exceto pelas Bobinas Supercarregadas ou $(5)Bobinas de Nióbio$().$(br2)Cada bobina fica diretamente atrás de uma Porta. Use o botão de visualizar na página anterior para ver o exemplo no mundo."
+      "text": "O interior deve ficar vazio, exceto pelas Bobinas Supercarregadas ou $(5)Bobinas de Nióbio$().$(br2)Cada bobina deve ficar diretamente atrás de uma Porta no centro de uma face. Use o botão de visualizar na página anterior para ver o exemplo no mundo."
     }
   ],
   "advancement": "atomicadditions:engineering"

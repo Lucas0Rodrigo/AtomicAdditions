@@ -164,6 +164,7 @@ public class AtomicCasingRenderer
         double centerY =
                 multiblock.getMinPos().getY()
                         + multiblock.height() / 2D
+                        - 1D
                         - blockEntity.getBlockPos().getY();
 
         double centerZ =
