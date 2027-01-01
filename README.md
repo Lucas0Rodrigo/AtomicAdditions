@@ -16,8 +16,8 @@ An add-on for [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) 
 
 | Minecraft | Loader | Latest release | Source branch |
 |---|---|---|---|
-| 1.21.1 | NeoForge | 1.1.1 | [`1.21.1-1.1.1`](https://github.com/Lucas0Rodrigo/AtomicAdditions/tree/1.21.1-1.1.1) |
-| 1.20.1 | Forge | 1.1.0 | [`1.20.1-1.1.0`](https://github.com/Lucas0Rodrigo/AtomicAdditions/tree/1.20.1-1.1.0) |
+| 1.21.1 |
+| 1.20.1 |
 
 Requires **Mekanism**. The mod is in beta: compatibility with untested mods is not guaranteed. If you find a bug, please report what happened, how to reproduce it and which mods were involved.
 
@@ -54,6 +54,6 @@ Um addon do [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) qu
 
 **Código-fonte:** a `main` guarda o código do site do mod e este README. O código do mod fica em uma branch por versão, no formato `<versão do Minecraft>-<versão do mod>`. As branches `1.21.1`, `1.20.1` e `1.21.1-1.1.0` são versões antigas, mantidas para histórico.
 
-**Licença e Créditos:** Distribuído sob a **Licença MIT** — veja o arquivo [LICENSE](LICENSE) para mais detalhes. Baseado em assets e código do [Mekanism](https://github.com) por Aidan C. Brady.
+**Licença e Créditos:** Distribuído sob a **Licença MIT** — veja o arquivo [LICENSE](LICENSE) para mais detalhes. Baseado em assets e código do [Mekanism](https://github.com/mekanism/mekanism) por Aidan C. Brady.
 
 </details>
