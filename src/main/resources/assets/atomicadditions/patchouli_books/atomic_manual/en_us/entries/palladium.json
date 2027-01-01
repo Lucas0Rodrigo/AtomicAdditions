@@ -1,0 +1,19 @@
+{
+  "name": "Palladium",
+  "category": "atomicadditions:gases",
+  "icon": "atomicadditions:advancement_icon{CustomModelData:5}",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Palladium gas is used in the AMR to make Rhenium."
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Recipe",
+      "caption": "Pressurized Reaction Chamber",
+      "missing": "Recipe unavailable",
+      "recipe": "prc/atomicadditions:palladium"
+    }
+  ]
+}

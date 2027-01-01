@@ -6,10 +6,6 @@
   "advancement": "atomicadditions:operating",
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "The $(thing)Niobium Coil$() is a Supercharged Coil infused with Niobium gas. It can take the place of a Supercharged Coil inside the AMR and makes every recipe cost less energy.$(br2)Make it in the $(item)Pressurized Reaction Chamber$(): 1 Supercharged Coil + 1,000 mB Niobium + 1,000 mB water. It takes 200 ticks."
-    },
-    {
       "type": "patchouli:multiblock",
       "name": "Niobium Coil",
       "multiblock": {
@@ -25,16 +21,18 @@
           "0": "atomicadditions:niobium_coil"
         }
       },
-      "enable_visualize": false,
-      "text": "Placed inside the AMR, behind a Port."
+      "enable_visualize": false
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Recipe",
+      "caption": "Pressurized Reaction Chamber",
+      "missing": "Recipe unavailable",
+      "recipe": "prc/atomicadditions:niobium_coil"
     },
     {
       "type": "patchouli:text",
-      "text": "A coil only counts while energy is flowing in through the Port right behind it. A coil whose Port gets no energy is just sitting there.$(br2)The reduction is proportional: by default, with every coil made of Niobium and powered, each recipe costs 25% less energy. The limit is 75% and can be set in the config file.$(br2)Example: 4 coils, 2 of them Niobium and powered, gives 12.5% less. If only one of them is powered, 6.25%."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "While the AMR is running a recipe, coils that are receiving energy glow with heat, whether they are Mekanism's or Niobium. They cool down when the AMR stops. This effect can be turned off in the config file."
+      "text": "A Niobium Coil replaces a Supercharged Coil in the AMR. It reduces energy use while its adjacent Port receives power.$(br2)The default reduction is 25% when all coils are powered Niobium Coils. The reduction scales with the number of powered Niobium Coils."
     }
   ]
 }

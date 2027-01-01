@@ -6,10 +6,6 @@
   "advancement": "atomicadditions:operating",
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "A $(thing)Bobina de Nióbio$() é uma Supercharged Coil infundida com gás de Nióbio. Ela pode ocupar o lugar de uma Supercharged Coil dentro do RMA e faz cada receita gastar menos energia.$(br2)Faça na $(item)Câmara de Reação Pressurizada$(): 1 Supercharged Coil + 1.000 mB de Nióbio + 1.000 mB de água. Leva 200 ticks."
-    },
-    {
       "type": "patchouli:multiblock",
       "name": "Bobina de Nióbio",
       "multiblock": {
@@ -25,16 +21,18 @@
           "0": "atomicadditions:niobium_coil"
         }
       },
-      "enable_visualize": false,
-      "text": "Fica dentro do RMA, logo atrás de uma Porta."
+      "enable_visualize": false
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Receita",
+      "caption": "Câmara de Reação Pressurizada",
+      "missing": "Receita indisponível",
+      "recipe": "prc/atomicadditions:niobium_coil"
     },
     {
       "type": "patchouli:text",
-      "text": "Uma bobina só conta enquanto entra energia pela Porta logo atrás dela. Uma bobina cuja Porta não recebe energia está só ali parada.$(br2)A redução é proporcional: por padrão, com todas as bobinas de Nióbio e alimentadas, cada receita gasta 25% menos energia. O limite é 75% e pode ser ajustado no arquivo de config.$(br2)Exemplo: 4 bobinas, 2 de Nióbio e alimentadas, dá 12,5% a menos. Se só uma delas estiver alimentada, 6,25%."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Enquanto o RMA executa uma receita, as bobinas que recebem energia brilham de calor, sejam as do Mekanism ou as de Nióbio. Elas esfriam quando o RMA para. Esse efeito pode ser desligado no arquivo de config."
+      "text": "A Bobina de Nióbio substitui uma Supercharged Coil no RMA. Ela reduz o consumo de energia enquanto a Porta ao lado recebe energia.$(br2)A redução padrão é de 25% quando todas as bobinas são de Nióbio e recebem energia. A redução é proporcional à quantidade de bobinas de Nióbio alimentadas."
     }
   ]
 }

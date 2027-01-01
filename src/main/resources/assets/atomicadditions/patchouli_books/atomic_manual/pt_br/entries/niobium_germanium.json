@@ -1,12 +1,19 @@
 {
-  "name": "Nióbio e Germânio",
+  "name": "Nióbio",
   "category": "atomicadditions:gases",
   "icon": "atomicadditions:advancement_icon{CustomModelData:1}",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Os dois gases são feitos na $(item)Câmara de Reação Pressurizada$().$(br2)$(thing)Nióbio$(): 10 barras de ferro + 1.000 mB de água + 1.000 mB de cloro.$(br2)$(thing)Germânio$(): 10 barras de ferro + 1.000 mB de água + 1.000 mB de oxigênio.$(br2)Cada receita produz 1.000 mB de gás."
+      "text": "A Câmara de Reação Pressurizada produz gás de Nióbio para o RMA e as Bobinas de Nióbio."
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Receita",
+      "caption": "Câmara de Reação Pressurizada",
+      "missing": "Receita indisponível",
+      "recipe": "prc/atomicadditions:niobium"
     }
   ]
 }

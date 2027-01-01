@@ -5,10 +5,6 @@
   "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "O RMA é feito com dois blocos.$(br2)O $(item)Revestimento do RMA$() forma as paredes e a moldura.$(br2)A $(item)Porta do RMA$() liga a máquina ao mundo: recebe gás e energia e envia gás para fora."
-    },
-    {
       "type": "patchouli:multiblock",
       "name": "Revestimento do RMA",
       "multiblock": {
@@ -25,7 +21,7 @@
         }
       },
       "enable_visualize": false,
-      "text": "Paredes e moldura da estrutura."
+      "text": "Forma as paredes e a moldura do RMA."
     },
     {
       "type": "patchouli:crafting",
@@ -49,7 +45,7 @@
         }
       },
       "enable_visualize": false,
-      "text": "Liga a máquina ao mundo."
+      "text": "Recebe gás e energia ou envia gás para fora. Coloque no centro de uma face."
     },
     {
       "type": "patchouli:crafting",

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:multiblock",
-      "name": "Exemplo de \u00a75AMR\u00a7r",
+      "name": "Exemplo de §5AMR§r",
       "multiblock": {
         "pattern": [
           [
@@ -71,26 +71,17 @@
             "CGGGGGC",
             "_CGGGC_",
             "__CCC__"
-          ],
-          [
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______"
           ]
         ],
         "mapping": {
+          "0": "atomicadditions:casing_port",
           "C": "atomicadditions:casing",
           "P": "atomicadditions:casing_port",
-          "0": "atomicadditions:casing_port",
           "G": "mekanism:structural_glass",
-          "K": "mekanism:supercharged_coil[facing=west]",
-          "L": "mekanism:supercharged_coil[facing=north]",
-          "M": "mekanism:supercharged_coil[facing=south]",
-          "N": "mekanism:supercharged_coil[facing=east]",
+          "K": "mekanism:supercharged_coil[facing=north]",
+          "L": "mekanism:supercharged_coil[facing=west]",
+          "M": "mekanism:supercharged_coil[facing=east]",
+          "N": "mekanism:supercharged_coil[facing=south]",
           "U": "mekanism:supercharged_coil[facing=up]",
           "D": "mekanism:supercharged_coil[facing=down]"
         },
@@ -100,11 +91,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "O RMA é um cubo oco de 7x7x7.$(br2)Cada face tem formato arredondado. Os cantos podem ficar vazios e a borda externa deve ser $(item)Revestimento do RMA$().$(br2)As $(item)Portas do RMA$() só podem ficar no centro de cada face."
+      "text": "O RMA é um cubo oco de 7x7x7.$(br2)Os cantos podem ficar vazios e a borda externa deve ser $(item)Revestimento do RMA$(). As $(item)Portas do RMA$() só podem ficar no centro de cada face."
     },
     {
       "type": "patchouli:text",
-      "text": "O interior deve ficar vazio, exceto pelas $(item)Bobinas Supercarregadas$() ou Bobinas de Nióbio.$(br2)Cada bobina deve ficar diretamente atrás de uma Porta, voltada para ela.$(br2)Use o botão de visualizar na página anterior para ver o exemplo no mundo."
+      "text": "O interior deve ficar vazio, exceto pelas Bobinas Supercarregadas ou $(5)Bobinas de Nióbio$().$(br2)Cada bobina fica diretamente atrás de uma Porta. Use o botão de visualizar na página anterior para ver o exemplo no mundo."
     }
   ],
   "advancement": "atomicadditions:engineering"

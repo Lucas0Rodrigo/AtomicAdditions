@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:multiblock",
-      "name": "\u00a75AMR\u00a7r Example",
+      "name": "§5AMR§r Example",
       "multiblock": {
         "pattern": [
           [
@@ -75,26 +75,17 @@
             "CGGGGGC",
             "_CGGGC_",
             "__CCC__"
-          ],
-          [
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______",
-            "_______"
           ]
         ],
         "mapping": {
+          "0": "atomicadditions:casing_port",
           "C": "atomicadditions:casing",
           "P": "atomicadditions:casing_port",
-          "0": "atomicadditions:casing_port",
           "G": "mekanism:structural_glass",
-          "K": "mekanism:supercharged_coil[facing=west]",
-          "L": "mekanism:supercharged_coil[facing=north]",
-          "M": "mekanism:supercharged_coil[facing=south]",
-          "N": "mekanism:supercharged_coil[facing=east]",
+          "K": "mekanism:supercharged_coil[facing=north]",
+          "L": "mekanism:supercharged_coil[facing=west]",
+          "M": "mekanism:supercharged_coil[facing=east]",
+          "N": "mekanism:supercharged_coil[facing=south]",
           "U": "mekanism:supercharged_coil[facing=up]",
           "D": "mekanism:supercharged_coil[facing=down]"
         },

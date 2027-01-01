@@ -1,0 +1,20 @@
+{
+  "name": "Rhenium",
+  "category": "atomicadditions:gases",
+  "icon": "atomicadditions:advancement_icon{CustomModelData:6}",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The AMR produces Rhenium. It can be used to multiply shards from activated crystals."
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Recipe",
+      "caption": "AMR",
+      "missing": "Recipe unavailable",
+      "recipe": "amr/atomicadditions:rhenium"
+    }
+  ],
+  "advancement": "atomicadditions:formed"
+}
