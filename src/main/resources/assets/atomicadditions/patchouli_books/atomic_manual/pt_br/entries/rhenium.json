@@ -11,7 +11,7 @@
     {
       "type": "atomicadditions:machine_recipe",
       "title": "Receita",
-      "caption": "AMR",
+      "caption": "RMA",
       "missing": "Receita indisponível",
       "recipe": "amr/atomicadditions:rhenium"
     }

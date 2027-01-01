@@ -1,6 +1,7 @@
 package com.lucas.atomicadditions.compat.patchouli;
 
 import java.util.List;
+import java.util.ArrayList;
 import java.util.function.UnaryOperator;
 
 import com.lucas.atomicadditions.compat.patchouli.ManualRecipeData.Layout;
@@ -46,12 +47,8 @@ public final class MachineRecipeComponent implements ICustomComponent {
     public void render(GuiGraphics graphics, IComponentRenderContext context, float partialTicks, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
         int ink = 0xFF000000 | context.getTextColor();
-        centered(graphics, font, title, x + 50, y + 7, ink);
+        centeredScaled(graphics, font, caption.isEmpty() ? title : caption, x + 50, y + 6, ink);
         graphics.fill(x + 4, y + 20, x + 96, y + 21, 0x8877634F);
-        if (ModList.get().isLoaded("jei") && ManualJeiRenderer.draw(recipe, graphics, x, y, mouseX, mouseY)) {
-            centered(graphics, font, caption, x + 50, y + 145, ink);
-            return;
-        }
         List<Layout> layouts = ManualRecipeNetwork.layouts(recipe);
         if (layouts.isEmpty()) {
             centered(graphics, font, missing, x + 50, y + 48, ink);
@@ -59,6 +56,10 @@ public final class MachineRecipeComponent implements ICustomComponent {
         }
         int ticks = Math.max(0, context.getTicksInBook());
         Layout layout = layouts.get((ticks / 60) % layouts.size());
+        if (ModList.get().isLoaded("jei") && ManualJeiRenderer.draw(recipe, layout, graphics, x, y, mouseX, mouseY)) {
+            drawIngredients(graphics, font, layout, ticks / 20, ink);
+            return;
+        }
         drawRow(graphics, context, layout.inputs(), y + 35, ticks / 20, mouseX, mouseY);
         graphics.fill(x + 48, y + 64, x + 52, y + 71, 0xFF79634C);
         graphics.fill(x + 44, y + 70, x + 56, y + 72, 0xFF79634C);
@@ -69,6 +70,55 @@ public final class MachineRecipeComponent implements ICustomComponent {
         for (var line : font.split(Component.literal(caption), 100)) {
             graphics.drawString(font, line, x, lineY, ink, false);
             lineY += 9;
+        }
+    }
+
+    private void drawIngredients(GuiGraphics graphics, Font font, Layout layout, int tick, int ink) {
+        List<String> labels = new ArrayList<>();
+        for (Slot slot : layout.inputs()) labels.add("+ " + slotLabel(slot, tick));
+        for (Slot slot : layout.outputs()) labels.add("= " + slotLabel(slot, tick));
+        var lines = new ArrayList<net.minecraft.util.FormattedCharSequence>();
+        for (String label : labels) lines.addAll(font.split(Component.literal(label), 130));
+        float scale = Math.min(0.75F, 66F / Math.max(1, lines.size() * 9));
+        graphics.pose().pushPose();
+        try {
+            graphics.pose().translate(x + 2, y + 83, 0);
+            graphics.pose().scale(scale, scale, 1);
+            int lineY = 0;
+            for (var line : lines) {
+                graphics.drawString(font, line, 0, lineY, ink, false);
+                lineY += 9;
+            }
+        } finally {
+            graphics.pose().popPose();
+        }
+    }
+
+    private static String slotLabel(Slot slot, int tick) {
+        if (!slot.items().isEmpty()) {
+            ItemStack stack = slot.items().get(tick % slot.items().size());
+            return stack.getCount() + " × " + stack.getHoverName().getString();
+        }
+        if (!slot.fluids().isEmpty()) {
+            FluidStack stack = slot.fluids().get(tick % slot.fluids().size());
+            return stack.getAmount() + " mB " + stack.getDisplayName().getString();
+        }
+        if (!slot.gases().isEmpty()) {
+            GasStack stack = slot.gases().get(tick % slot.gases().size());
+            return stack.getAmount() + " mB " + stack.getTextComponent().getString();
+        }
+        return "";
+    }
+
+    private static void centeredScaled(GuiGraphics g, Font font, String text, int center, int y, int color) {
+        float scale = Math.min(1F, 98F / Math.max(1, font.width(text)));
+        g.pose().pushPose();
+        try {
+            g.pose().translate(center, y, 0);
+            g.pose().scale(scale, scale, 1);
+            g.drawString(font, text, -font.width(text) / 2, 0, color, false);
+        } finally {
+            g.pose().popPose();
         }
     }
 

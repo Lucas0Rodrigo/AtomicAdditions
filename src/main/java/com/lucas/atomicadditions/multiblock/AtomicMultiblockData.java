@@ -40,7 +40,14 @@ public class AtomicMultiblockData
     private static final long ENERGY_CAPACITY =
             80_000_000L;
 
-    public static final double MAX_ENERGY_PER_FACE = 32_000_000D / 6D;
+    private static final long MAX_FE_PER_TICK = 32_000_000L;
+
+    /** Mekanism stores energy in joules. Convert the FE limit using its configured rate. */
+    public static FloatingLong maxEnergyPerFace() {
+        return mekanism.common.util.UnitDisplayUtils.EnergyUnit.FORGE_ENERGY.convertFrom(
+                FloatingLong.create(MAX_FE_PER_TICK).divide(6)
+        );
+    }
 
     public int renderInput1Color = -1;
     public int renderInput2Color = -1;
@@ -330,7 +337,7 @@ public class AtomicMultiblockData
             return true;
         }
 
-        double energyPerTick = MAX_ENERGY_PER_FACE * energizedCoils.size();
+        double energyPerTick = maxEnergyPerFace().doubleValue() * energizedCoils.size();
         double processableByEnergy =
                 Math.min(energyContainer.getEnergy().doubleValue(), energyPerTick)
                         / totalEnergyPerRecipe;

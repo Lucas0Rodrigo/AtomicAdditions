@@ -156,7 +156,7 @@ public class AtomicPortBlockEntity
                 var extracted =
                         energyContainer.extract(
                                 FloatingLong.create(Math.min(energy.doubleValue(),
-                                        AtomicMultiblockData.MAX_ENERGY_PER_FACE)),
+                                        AtomicMultiblockData.maxEnergyPerFace().doubleValue())),
                                 Action.EXECUTE,
                                 AutomationType.INTERNAL
                         );
