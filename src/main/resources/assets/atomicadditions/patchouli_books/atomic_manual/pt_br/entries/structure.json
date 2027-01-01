@@ -105,7 +105,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "O interior deve ficar vazio, exceto pelas Bobinas $(5)Supercarregadas$ ou $(5)Bobinas de Nióbio$().$(br2)Cada bobina deve ficar diretamente atrás de uma Porta no centro de uma face. Use o botão de visualizar na página anterior para ver o exemplo no mundo."
+      "text": "O interior deve ficar vazio, exceto pelas $(5)Bobinas Supercarregadas$() ou $(5)Bobinas de Nióbio$().$(br2)Cada bobina deve ficar diretamente atrás de uma Porta no centro de uma face. Use o botão de visualizar na página anterior para ver o exemplo no mundo."
     }
   ],
   "advancement": "atomicadditions:engineering"
