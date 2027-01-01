@@ -29,9 +29,11 @@ This repository is organized by branches:
 - **Mod source, one branch per release**, named `<minecraft version>-<mod version>`, for example `1.21.1-1.1.1`. The release branches build the jar with the `Build` GitHub Actions workflow.
 - `1.21.1` and `1.20.1` are the older 1.0.x line, and `1.21.1-1.1.0` is the previous 1.21.1 release. They are kept for history.
 
-## License
+## License & Credits
 
-All Rights Reserved, as declared in the mod metadata and on CurseForge. The source is published for transparency, and reusing it requires the author's permission.
+Licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+Based on assets and code from [Mekanism](https://github.com) by Aidan C. Brady (MIT License).
 
 <details>
 <summary><strong>Português (BR)</strong></summary>
@@ -52,6 +54,6 @@ Um addon do [Mekanism](https://www.curseforge.com/minecraft/mc-mods/mekanism) qu
 
 **Código-fonte:** a `main` guarda o código do site do mod e este README. O código do mod fica em uma branch por versão, no formato `<versão do Minecraft>-<versão do mod>`. As branches `1.21.1`, `1.20.1` e `1.21.1-1.1.0` são versões antigas, mantidas para histórico.
 
-**Licença:** All Rights Reserved. O código é publicado por transparência, e reutilizá-lo exige permissão do autor.
+**Licença e Créditos:** Distribuído sob a **Licença MIT** — veja o arquivo [LICENSE](LICENSE) para mais detalhes. Baseado em assets e código do [Mekanism](https://github.com) por Aidan C. Brady.
 
 </details>
