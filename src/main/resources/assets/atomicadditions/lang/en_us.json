@@ -49,6 +49,7 @@
   "advancements.atomicadditions.rhenium.desc": "Fuse Palladium and Copper in the AMR to produce Rhenium.",
   "advancements.atomicadditions.great_multiplication.title": "The Great Multiplication",
   "advancements.atomicadditions.great_multiplication.desc": "Join Rhenium with Activated Crystals and get twice the shards of the HCl path.",
+  "validation.atomicadditions.port_center": "AMR Ports must be placed at the center of a face.",
   "book.atomicadditions.manual.name": "Atomic Manual",
   "book.atomicadditions.manual.landing": "Everything you need to know about atomic fusion, from the first gas to the great multiplication.",
   "item.atomicadditions.advancement_icon": "Advancement Icon",
