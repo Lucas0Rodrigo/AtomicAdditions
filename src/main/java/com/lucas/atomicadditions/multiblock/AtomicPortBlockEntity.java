@@ -35,7 +35,13 @@ public class AtomicPortBlockEntity
     private long lastEnergyGameTime = Long.MIN_VALUE / 2;
 
     public boolean isEnergized(long gameTime) {
-        return gameTime >= lastEnergyGameTime && gameTime - lastEnergyGameTime <= 20;
+        if (!isInputMode() || energyContainer == null) {
+            return false;
+        }
+        // A full shared buffer can prevent this port from transferring even
+        // while its own input buffer still contains energy for the coil.
+        return !energyContainer.isEmpty()
+                || (gameTime >= lastEnergyGameTime && gameTime - lastEnergyGameTime <= 20);
     }
 
     private final Map<Direction, BlockCapabilityCache<IChemicalHandler, Direction>>
