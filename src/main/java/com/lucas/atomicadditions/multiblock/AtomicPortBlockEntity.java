@@ -10,7 +10,6 @@ import mekanism.api.IContentsListener;
 import mekanism.api.chemical.gas.Gas;
 import mekanism.api.chemical.gas.GasStack;
 import mekanism.api.chemical.gas.IGasTank;
-import mekanism.api.math.FloatingLong;
 import mekanism.common.capabilities.energy.MachineEnergyContainer;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
 import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
@@ -119,9 +118,12 @@ public class AtomicPortBlockEntity
 
     private long lastEnergyGameTime = Long.MIN_VALUE / 2;
 
-    /** Verdadeiro se esta Porta repassou energia ao AMR no último segundo. */
+    /** A energia armazenada também mantém a bobina ligada quando o AMR está cheio. */
     public boolean isEnergized(long gameTime) {
-        return gameTime - lastEnergyGameTime <= ENERGIZED_WINDOW_TICKS;
+        return isInputMode() && energyContainer != null
+                && (!energyContainer.getEnergy().isZero()
+                || (gameTime >= lastEnergyGameTime
+                && gameTime - lastEnergyGameTime <= ENERGIZED_WINDOW_TICKS));
     }
 
     @Override
@@ -153,10 +155,15 @@ public class AtomicPortBlockEntity
 
             if (!energy.isZero()) {
 
+                // Retira apenas o que cabe no buffer compartilhado.
+                var available = energy.copy().min(AtomicMultiblockData.maxEnergyPerFace())
+                        .min(multiblock.energyContainer.getNeeded());
+                if (available.isZero()) {
+                    return needsPacket;
+                }
                 var extracted =
                         energyContainer.extract(
-                                FloatingLong.create(Math.min(energy.doubleValue(),
-                                        AtomicMultiblockData.maxEnergyPerFace().doubleValue())),
+                                available,
                                 Action.EXECUTE,
                                 AutomationType.INTERNAL
                         );

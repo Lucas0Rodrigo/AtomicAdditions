@@ -179,8 +179,8 @@ public class AtomicMultiblockData
     }
 
     /**
-     * Uma bobina só "conta" se a Porta atrás dela repassou energia ao AMR
-     * no último segundo. O bônus de Nióbio é proporcional:
+     * A bobina conta quando a Porta tem energia armazenada ou transferiu
+     * energia recentemente. O bônus de Nióbio é proporcional:
      * redução = máximo x (bobinas de Nióbio com energia / total de bobinas).
      */
     private void updateCoilState(
