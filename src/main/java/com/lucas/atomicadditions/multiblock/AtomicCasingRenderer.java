@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 import com.lucas.atomicadditions.AtomicAdditions;
 import net.minecraft.core.BlockPos;
@@ -117,6 +118,26 @@ public class AtomicCasingRenderer
     public AtomicCasingRenderer(
             BlockEntityRendererProvider.Context context
     ) {
+    }
+
+    // Render from the master even when its own chunk section is occluded.
+    @Override
+    public boolean shouldRenderOffScreen(AtomicCasingBlockEntity blockEntity) {
+        return true;
+    }
+
+    // The effects occupy the whole multiblock, so cull against its bounds.
+    @Override
+    public AABB getRenderBoundingBox(AtomicCasingBlockEntity blockEntity) {
+        AtomicMultiblockData multiblock = blockEntity.getMultiblock();
+        if (multiblock == null || !multiblock.isFormed()) {
+            return new AABB(blockEntity.getBlockPos());
+        }
+        BlockPos min = multiblock.getMinPos();
+        return new AABB(min.getX(), min.getY(), min.getZ(),
+                min.getX() + multiblock.width(),
+                min.getY() + multiblock.height(),
+                min.getZ() + multiblock.length());
     }
 
     @Override
