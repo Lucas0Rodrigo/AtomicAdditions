@@ -1,0 +1,19 @@
+{
+  "name": "Paládio",
+  "category": "atomicadditions:gases",
+  "icon": "atomicadditions:advancement_icon[custom_model_data=5]",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "O gás de Paládio é usado no RMA para produzir Rênio."
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Receita",
+      "caption": "Câmara de Reação Pressurizada",
+      "missing": "Receita indisponível",
+      "recipe": "prc/atomicadditions:palladium"
+    }
+  ]
+}

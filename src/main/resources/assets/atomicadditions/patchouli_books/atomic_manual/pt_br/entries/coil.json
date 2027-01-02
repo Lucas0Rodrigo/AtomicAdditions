@@ -1,0 +1,38 @@
+{
+  "name": "Bobina de Nióbio",
+  "category": "atomicadditions:basics",
+  "icon": "atomicadditions:niobium_coil",
+  "sortnum": 4,
+  "advancement": "atomicadditions:operating",
+  "pages": [
+    {
+      "type": "patchouli:multiblock",
+      "name": "Bobina de Nióbio",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ],
+          [
+            "_"
+          ]
+        ],
+        "mapping": {
+          "0": "atomicadditions:niobium_coil"
+        }
+      },
+      "enable_visualize": false
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Receita",
+      "caption": "Câmara de Reação Pressurizada",
+      "missing": "Receita indisponível",
+      "recipe": "prc/atomicadditions:niobium_coil"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A Bobina de Nióbio substitui uma Supercharged Coil no RMA. Ela reduz o consumo de energia enquanto a Porta diretamente à sua frente, no centro de uma face, recebe energia.$(br2)A redução padrão é de 25% quando todas as bobinas são de Nióbio e recebem energia. A redução é proporcional à quantidade de bobinas de Nióbio alimentadas."
+    }
+  ]
+}

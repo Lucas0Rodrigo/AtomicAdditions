@@ -5,12 +5,107 @@
   "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "The AMR is a hollow 7x7x7 cube.$(br2)Each face is a rounded shape: the corners may stay empty, the outer rim must be $(item)AMR Casing$(), and the inner area can be Casing or $(item)AMR Ports$()."
+      "type": "patchouli:multiblock",
+      "name": "§5AMR§r Example",
+      "multiblock": {
+        "pattern": [
+          [
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~"
+          ],
+          [
+            "__CCC__",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGGPGGC",
+            "CGGGGGC",
+            "_CGGGC_",
+            "__CCC__"
+          ],
+          [
+            "_CGGGC_",
+            "C     C",
+            "G     G",
+            "G  U  G",
+            "G     G",
+            "C     C",
+            "_CGGGC_"
+          ],
+          [
+            "CGGGGGC",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "CGGGGGC"
+          ],
+          [
+            "CGGPGGC",
+            "G  K  G",
+            "G     G",
+            "PL   MP",
+            "G     G",
+            "G  N  G",
+            "CGGPGGC"
+          ],
+          [
+            "CGGGGGC",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "CGGGGGC"
+          ],
+          [
+            "_CGGGC_",
+            "C     C",
+            "G     G",
+            "G  D  G",
+            "G     G",
+            "C     C",
+            "_CGGGC_"
+          ],
+          [
+            "__CCC__",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGG0GGC",
+            "CGGGGGC",
+            "_CGGGC_",
+            "__CCC__"
+          ]
+        ],
+        "mapping": {
+          "~": "ANY",
+          "0": "atomicadditions:casing_port",
+          "C": "atomicadditions:casing",
+          "P": "atomicadditions:casing_port",
+          "G": "mekanism:structural_glass",
+          "K": "mekanism:supercharged_coil[facing=east]",
+          "L": "mekanism:supercharged_coil[facing=south]",
+          "M": "mekanism:supercharged_coil[facing=north]",
+          "N": "mekanism:supercharged_coil[facing=west]",
+          "U": "mekanism:supercharged_coil[facing=down]",
+          "D": "mekanism:supercharged_coil[facing=up]"
+        },
+        "symmetrical": true
+      },
+      "enable_visualize": true
     },
     {
       "type": "patchouli:text",
-      "text": "The inside must be empty, except for Mekanism $(item)Supercharged Coils$().$(br2)Every coil must sit directly behind a Port. A coil with no Port behind it stops the structure from forming."
+      "text": "The AMR is a hollow 7x7x7 cube.$(br2)The corners may stay empty and the outer rim must be $(item)AMR Casing$(). $(item)AMR Ports$() may replace glass anywhere on a face, away from the edges."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The inside must be empty except for $(5)Supercharged Coils$() or $(5)Niobium Coils$().$(br2)Each coil must sit directly behind a Port at the center of a face. Use the visualize button on the previous page to see the example in the world."
     }
   ],
   "advancement": "atomicadditions:engineering"

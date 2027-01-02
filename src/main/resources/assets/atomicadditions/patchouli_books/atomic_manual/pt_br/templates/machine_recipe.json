@@ -1,0 +1,14 @@
+{
+  "components": [
+    {
+      "type": "patchouli:custom",
+      "class": "com.lucas.atomicadditions.compat.patchouli.MachineRecipeComponent",
+      "x": 8,
+      "y": 0,
+      "recipe": "#recipe",
+      "title": "#title",
+      "caption": "#caption",
+      "missing": "#missing"
+    }
+  ]
+}

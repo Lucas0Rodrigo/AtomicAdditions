@@ -9,6 +9,101 @@
       "text": "Bem-vindo ao $(thing)Atomic Additions$(). Este mod adiciona o $(thing)Reprocessador Material Atômico$() (RMA), um multiblock que funde dois gases atômicos em um terceiro.$(br2)O objetivo é produzir $(thing)Tântalo$() e $(thing)Rênio$(), e usá-los para multiplicar os fragmentos que você obtém dos cristais no processamento de minérios do Mekanism."
     },
     {
+      "type": "patchouli:multiblock",
+      "name": "Exemplo de §5AMR§r",
+      "multiblock": {
+        "pattern": [
+          [
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~"
+          ],
+          [
+            "__CCC__",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGGPGGC",
+            "CGGGGGC",
+            "_CGGGC_",
+            "__CCC__"
+          ],
+          [
+            "_CGGGC_",
+            "C     C",
+            "G     G",
+            "G  U  G",
+            "G     G",
+            "C     C",
+            "_CGGGC_"
+          ],
+          [
+            "CGGGGGC",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "CGGGGGC"
+          ],
+          [
+            "CGGPGGC",
+            "G  K  G",
+            "G     G",
+            "PL   MP",
+            "G     G",
+            "G  N  G",
+            "CGGPGGC"
+          ],
+          [
+            "CGGGGGC",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "CGGGGGC"
+          ],
+          [
+            "_CGGGC_",
+            "C     C",
+            "G     G",
+            "G  D  G",
+            "G     G",
+            "C     C",
+            "_CGGGC_"
+          ],
+          [
+            "__CCC__",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGG0GGC",
+            "CGGGGGC",
+            "_CGGGC_",
+            "__CCC__"
+          ]
+        ],
+        "mapping": {
+          "~": "ANY",
+          "0": "atomicadditions:casing_port",
+          "C": "atomicadditions:casing",
+          "P": "atomicadditions:casing_port",
+          "G": "mekanism:structural_glass",
+          "K": "mekanism:supercharged_coil[facing=east]",
+          "L": "mekanism:supercharged_coil[facing=south]",
+          "M": "mekanism:supercharged_coil[facing=north]",
+          "N": "mekanism:supercharged_coil[facing=west]",
+          "U": "mekanism:supercharged_coil[facing=down]",
+          "D": "mekanism:supercharged_coil[facing=up]"
+        },
+        "symmetrical": true
+      },
+      "enable_visualize": true
+    },
+    {
       "type": "patchouli:text",
       "text": "Novas entradas são liberadas conforme você avança. Veja suas conquistas para saber o que vem a seguir."
     }

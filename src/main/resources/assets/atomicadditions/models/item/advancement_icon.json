@@ -75,6 +75,12 @@
         "custom_model_data": 12
       },
       "model": "atomicadditions:item/icon_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "atomicadditions:item/icon_tariff"
     }
   ]
 }

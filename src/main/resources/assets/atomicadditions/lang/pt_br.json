@@ -49,7 +49,17 @@
   "advancements.atomicadditions.rhenium.desc": "Funda Paládio e Cobre no RMA para produzir Rênio.",
   "advancements.atomicadditions.great_multiplication.title": "A Grande Multiplicação",
   "advancements.atomicadditions.great_multiplication.desc": "Una o Rênio aos Cristais Ativados e obtenha o dobro de fragmentos do caminho do HCl.",
+  "validation.atomicadditions.port_face": "As Portas do RMA devem ficar nas faces, longe das bordas.",
+  "validation.atomicadditions.coil_center": "Cada bobina do RMA deve ficar logo atrás de uma Porta no centro de uma face.",
   "book.atomicadditions.manual.name": "Manual Atômico",
   "book.atomicadditions.manual.landing": "Tudo o que você precisa saber sobre fusão atômica, do primeiro gás à grande multiplicação.",
-  "item.atomicadditions.advancement_icon": "Ícone de Conquista"
+  "item.atomicadditions.advancement_icon": "Ícone de Conquista",
+
+  "block.atomicadditions.niobium_coil": "Bobina de Nióbio",
+  "advancements.atomicadditions.reduced_tariff.title": "Tarifa Reduzida",
+  "advancements.atomicadditions.reduced_tariff.desc": "Use o RMA com uma Bobina de Nióbio recebendo energia e gaste menos energia por receita.",
+
+  "description.atomicadditions.casing": "Parede e moldura do Reprocessador Material Atômico (RMA), um multiblock 7x7x7. Os cantos de cada face podem ficar vazios.",
+  "description.atomicadditions.casing_port": "Liga o RMA ao mundo. Agache + clique direito para alternar entre Entrada e Saída. Portas de entrada recebem energia e gás, e a energia só entra por uma Porta que tenha uma bobina logo atrás.",
+  "description.atomicadditions.niobium_coil": "Ocupa o lugar de uma Supercharged Coil dentro do RMA. Enquanto a Porta dela recebe energia, reduz a energia gasta por receita (25% por padrão quando todas as bobinas são de Nióbio)."
 }

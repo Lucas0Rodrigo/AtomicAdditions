@@ -9,6 +9,101 @@
       "text": "Welcome to $(thing)Atomic Additions$(). This mod adds the $(thing)Atomic Material Reprocessor$() (AMR), a multiblock that fuses two atomic gases into a third one.$(br2)The goal is to produce $(thing)Tantalum$() and $(thing)Rhenium$(), then use them to multiply the shards you get from crystals in Mekanism's ore processing."
     },
     {
+      "type": "patchouli:multiblock",
+      "name": "§5AMR§r Example",
+      "multiblock": {
+        "pattern": [
+          [
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~"
+          ],
+          [
+            "__CCC__",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGGPGGC",
+            "CGGGGGC",
+            "_CGGGC_",
+            "__CCC__"
+          ],
+          [
+            "_CGGGC_",
+            "C     C",
+            "G     G",
+            "G  U  G",
+            "G     G",
+            "C     C",
+            "_CGGGC_"
+          ],
+          [
+            "CGGGGGC",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "CGGGGGC"
+          ],
+          [
+            "CGGPGGC",
+            "G  K  G",
+            "G     G",
+            "PL   MP",
+            "G     G",
+            "G  N  G",
+            "CGGPGGC"
+          ],
+          [
+            "CGGGGGC",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "CGGGGGC"
+          ],
+          [
+            "_CGGGC_",
+            "C     C",
+            "G     G",
+            "G  D  G",
+            "G     G",
+            "C     C",
+            "_CGGGC_"
+          ],
+          [
+            "__CCC__",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGG0GGC",
+            "CGGGGGC",
+            "_CGGGC_",
+            "__CCC__"
+          ]
+        ],
+        "mapping": {
+          "~": "ANY",
+          "0": "atomicadditions:casing_port",
+          "C": "atomicadditions:casing",
+          "P": "atomicadditions:casing_port",
+          "G": "mekanism:structural_glass",
+          "K": "mekanism:supercharged_coil[facing=east]",
+          "L": "mekanism:supercharged_coil[facing=south]",
+          "M": "mekanism:supercharged_coil[facing=north]",
+          "N": "mekanism:supercharged_coil[facing=west]",
+          "U": "mekanism:supercharged_coil[facing=down]",
+          "D": "mekanism:supercharged_coil[facing=up]"
+        },
+        "symmetrical": true
+      },
+      "enable_visualize": true
+    },
+    {
       "type": "patchouli:text",
       "text": "New entries unlock as you make progress. Check your advancements to see what comes next."
     }

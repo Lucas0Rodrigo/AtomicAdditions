@@ -6,7 +6,14 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(thing)Activated Crystals$() are made in the $(item)Chemical Injection Chamber$().$(br2)5 crystals + Tantalum make 8 Activated Crystals.$(br2)It works with any crystal Mekanism knows about, including crystals from other mods. An Activated Crystal remembers which crystal it came from."
+      "text": "Activate crystals in the $(item)Chemical Injection Chamber$(). The recipe cycles through the available source crystals. An activated crystal retains its source."
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Recipe",
+      "caption": "Chemical Injection Chamber",
+      "missing": "Recipe unavailable",
+      "recipe": "activation"
     }
   ],
   "advancement": "atomicadditions:tantalum"

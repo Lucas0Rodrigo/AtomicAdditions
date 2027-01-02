@@ -1,0 +1,20 @@
+{
+  "name": "Rênio",
+  "category": "atomicadditions:gases",
+  "icon": "atomicadditions:advancement_icon[custom_model_data=6]",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "O RMA produz Rênio. Ele pode multiplicar os fragmentos de cristais ativados."
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Receita",
+      "caption": "RMA",
+      "missing": "Receita indisponível",
+      "recipe": "amr/atomicadditions:rhenium"
+    }
+  ],
+  "advancement": "atomicadditions:formed"
+}

@@ -12,9 +12,47 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import com.lucas.atomicadditions.AtomicAdditions;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.client.resources.model.ModelManager;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.core.Vec3i;
+import com.lucas.atomicadditions.AtomicConfig;
 
 public class AtomicCasingRenderer
         implements BlockEntityRenderer<AtomicCasingBlockEntity> {
+
+    // ---- Brilho de calor das bobinas (ajuste aqui conforme os prints) ----
+    // Opacidade máxima da textura quente (1.0 = substitui totalmente a original).
+    private static final float HEAT_ALPHA_MAX = 0.95F;
+    // Cada face quente é afastada um pouco do modelo original (em blocos),
+    // para as duas texturas não brigarem pela mesma profundidade.
+    private static final float HEAT_NORMAL_OFFSET = 0.004F;
+    private static final float HEAT_UP_RATE = 0.12F;
+    private static final float HEAT_DOWN_RATE = 0.04F;
+    private static final float HEAT_PULSE_SPEED = 0.25F;
+
+    private static final Direction[] HEAT_QUAD_SIDES = {
+            null,
+            Direction.DOWN,
+            Direction.UP,
+            Direction.NORTH,
+            Direction.SOUTH,
+            Direction.WEST,
+            Direction.EAST
+    };
 
     private static final float SPHERE_RADIUS =
             0.285F;
@@ -98,6 +136,14 @@ public class AtomicCasingRenderer
                 || !multiblock.isFormed()) {
             return;
         }
+
+        renderCoilHeat(
+                blockEntity,
+                multiblock,
+                partialTick,
+                poseStack,
+                buffer
+        );
 
         List<Integer> colors =
                 getActiveInputColors(
@@ -343,6 +389,258 @@ public class AtomicCasingRenderer
         }
 
         poseStack.popPose();
+    }
+
+    private record HotCoil(
+            float x,
+            float y,
+            float z,
+            boolean niobium,
+            float rotX,
+            float rotY,
+            float red,
+            float green,
+            float blue,
+            float alpha
+    ) {
+    }
+
+    /**
+     * Brilho de calor nas bobinas que estão recebendo energia.
+     * Só as peças que esquentam (bobinas, fios e centro) têm um modelo
+     * "quente" (texturas *_hot.png), desenhado em luz máxima por cima do
+     * original. Conforme o calor sobe, a textura quente vai substituindo a
+     * original; o corpo, a porta e os suportes nunca mudam. O calor sobe e
+     * desce de forma gradual e pulsa levemente.
+     */
+    private void renderCoilHeat(
+            AtomicCasingBlockEntity blockEntity,
+            AtomicMultiblockData multiblock,
+            float partialTick,
+            PoseStack poseStack,
+            MultiBufferSource buffer
+    ) {
+        Level level = blockEntity.getLevel();
+
+        if (level == null
+                || multiblock.coils.isEmpty()
+                || !AtomicConfig.heatEffectEnabled()) {
+            return;
+        }
+
+        double time = level.getGameTime() + partialTick;
+
+        float dt = Double.isNaN(multiblock.coilHeatTime)
+                ? 0F
+                : (float) Mth.clamp(
+                time - multiblock.coilHeatTime,
+                0D,
+                5D
+        );
+
+        multiblock.coilHeatTime = time;
+
+        multiblock.coilHeat.keySet().retainAll(multiblock.coils);
+
+        List<HotCoil> hot = new ArrayList<>();
+
+        for (BlockPos coilPos : multiblock.coils) {
+            boolean energized =
+                    multiblock.heatedCoils.contains(coilPos);
+
+            float heat =
+                    multiblock.coilHeat.getOrDefault(coilPos, 0F);
+
+            float rate =
+                    energized ? HEAT_UP_RATE : HEAT_DOWN_RATE;
+
+            heat += ((energized ? 1F : 0F) - heat)
+                    * (1F - (float) Math.exp(-rate * dt));
+
+            if (heat < 0.01F && !energized) {
+                heat = 0F;
+            }
+
+            multiblock.coilHeat.put(coilPos, heat);
+
+            if (heat <= 0F) {
+                continue;
+            }
+
+            BlockState state = level.getBlockState(coilPos);
+
+            if (state.isAir()) {
+                continue;
+            }
+
+            float pulse =
+                    0.85F + 0.15F * Mth.sin(
+                            (float) time * HEAT_PULSE_SPEED
+                                    + coilPos.hashCode() * 0.37F
+                    );
+
+            // pouco calor: transparente e avermelhado; muito calor: como pintado
+            float alpha = Mth.clamp(heat * 1.15F, 0F, 1F) * HEAT_ALPHA_MAX;
+            float brightness = 0.88F + 0.12F * (pulse - 0.85F) / 0.15F;
+            float red = brightness;
+            float green = brightness * Mth.lerp(heat, 0.75F, 1.0F);
+            float blue = brightness * Mth.lerp(heat, 0.55F, 1.0F);
+
+            Direction facing = coilFacing(state);
+
+            hot.add(new HotCoil(
+                    coilPos.getX() - blockEntity.getBlockPos().getX(),
+                    coilPos.getY() - blockEntity.getBlockPos().getY(),
+                    coilPos.getZ() - blockEntity.getBlockPos().getZ(),
+                    state.getBlock() == AtomicAdditions.NIOBIUM_COIL.get(),
+                    rotationX(facing),
+                    rotationY(facing),
+                    red,
+                    green,
+                    blue,
+                    alpha
+            ));
+        }
+
+        if (hot.isEmpty()) {
+            return;
+        }
+
+        drawHotCoils(
+                buffer.getBuffer(AtomicRenderTypes.COIL_HEAT),
+                poseStack,
+                hot
+        );
+    }
+
+    private void drawHotCoils(
+            VertexConsumer consumer,
+            PoseStack poseStack,
+            List<HotCoil> hotCoils
+    ) {
+        ModelManager manager =
+                Minecraft.getInstance().getModelManager();
+
+        BakedModel missing = manager.getMissingModel();
+
+        RandomSource random = RandomSource.create();
+
+        for (HotCoil coil : hotCoils) {
+            BakedModel model = manager.getModel(
+                    coil.niobium()
+                            ? AtomicHeatModels.NIOBIUM
+                            : AtomicHeatModels.MEKANISM
+            );
+
+            if (model == null || model == missing) {
+                continue;
+            }
+
+            poseStack.pushPose();
+
+            poseStack.translate(coil.x(), coil.y(), coil.z());
+            poseStack.translate(0.5D, 0.5D, 0.5D);
+            poseStack.mulPose(Axis.YP.rotationDegrees(-coil.rotY()));
+            poseStack.mulPose(Axis.XP.rotationDegrees(-coil.rotX()));
+            poseStack.translate(-0.5D, -0.5D, -0.5D);
+
+            PoseStack.Pose pose = poseStack.last();
+
+            for (Direction side : HEAT_QUAD_SIDES) {
+                random.setSeed(42L);
+
+                for (BakedQuad quad : model.getQuads(
+                        null,
+                        side,
+                        random,
+                        ModelData.EMPTY,
+                        null
+                )) {
+                    putHotQuad(
+                            consumer,
+                            pose,
+                            quad,
+                            coil.red(),
+                            coil.green(),
+                            coil.blue(),
+                            coil.alpha()
+                    );
+                }
+            }
+
+            poseStack.popPose();
+        }
+    }
+
+    /** Escreve a face com cor e transparência (putBulkData não tem alfa). */
+    private static void putHotQuad(
+            VertexConsumer consumer,
+            PoseStack.Pose pose,
+            BakedQuad quad,
+            float red,
+            float green,
+            float blue,
+            float alpha
+    ) {
+        int[] data = quad.getVertices();
+        Vec3i normal = quad.getDirection().getNormal();
+
+        for (int i = 0; i < 4; i++) {
+            int o = i * 8;
+
+            consumer.addVertex(
+                            pose.pose(),
+                            Float.intBitsToFloat(data[o])
+                                    + normal.getX() * HEAT_NORMAL_OFFSET,
+                            Float.intBitsToFloat(data[o + 1])
+                                    + normal.getY() * HEAT_NORMAL_OFFSET,
+                            Float.intBitsToFloat(data[o + 2])
+                                    + normal.getZ() * HEAT_NORMAL_OFFSET
+                    )
+                    .setColor(red, green, blue, alpha)
+                    .setUv(
+                            Float.intBitsToFloat(data[o + 4]),
+                            Float.intBitsToFloat(data[o + 5])
+                    )
+                    .setUv1(OverlayTexture.NO_OVERLAY & 65535, OverlayTexture.NO_OVERLAY >>> 16)
+                    .setUv2(LightTexture.FULL_BRIGHT & 65535, LightTexture.FULL_BRIGHT >>> 16)
+                    .setNormal(
+                            pose,
+                            normal.getX(),
+                            normal.getY(),
+                            normal.getZ()
+                    );
+        }
+    }
+
+    /** Lê a direção ("facing") da bobina, a do Mekanism ou a de Nióbio. */
+    private static Direction coilFacing(BlockState state) {
+        for (Property<?> property : state.getProperties()) {
+            if (property instanceof DirectionProperty direction
+                    && "facing".equals(direction.getName())) {
+                return state.getValue(direction);
+            }
+        }
+
+        return Direction.UP;
+    }
+
+    // Mesmas rotações dos blockstates (Mekanism e Nióbio).
+    private static float rotationX(Direction facing) {
+        return switch (facing) {
+            case DOWN -> 180F;
+            case NORTH, SOUTH, EAST, WEST -> -90F;
+            default -> 0F;
+        };
+    }
+
+    private static float rotationY(Direction facing) {
+        return switch (facing) {
+            case NORTH -> 180F;
+            case EAST -> -90F;
+            case WEST -> 90F;
+            default -> 0F;
+        };
     }
 
     private void updateOrbit(

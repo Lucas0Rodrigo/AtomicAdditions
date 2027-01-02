@@ -1,12 +1,19 @@
 {
-  "name": "Fusão",
+  "name": "Tântalo",
   "category": "atomicadditions:gases",
   "icon": "atomicadditions:advancement_icon[custom_model_data=3]",
-  "sortnum": 2,
+  "sortnum": 4,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "É isto que o RMA faz.$(br2)$(thing)Tântalo$(): 1.000 mB de Nióbio + 1.000 mB de Germânio produzem 1.000 mB. Leva 200 ticks a 500.000 FE/t.$(br2)$(thing)Rênio$(): 2.000 mB de Paládio + 2.000 mB de Cobre produzem 1.000 mB. Leva 400 ticks a 500.000 FE/t."
+      "text": "O RMA produz Tântalo. Ele é usado para ativar cristais."
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Receita",
+      "caption": "RMA",
+      "missing": "Receita indisponível",
+      "recipe": "amr/atomicadditions:tantalum"
     }
   ],
   "advancement": "atomicadditions:formed"

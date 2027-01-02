@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "item": "atomicadditions:advancement_icon",
+      "nbt": "{CustomModelData:13}"
+    },
+    "title": {
+      "translate": "advancements.atomicadditions.reduced_tariff.title"
+    },
+    "description": {
+      "translate": "advancements.atomicadditions.reduced_tariff.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "atomicadditions:operating",
+  "criteria": {
+    "tariff": {
+      "trigger": "atomicadditions:milestone",
+      "conditions": {
+        "milestone": "reduced_tariff"
+      }
+    }
+  }
+}

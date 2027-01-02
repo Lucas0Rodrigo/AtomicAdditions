@@ -1,0 +1,20 @@
+{
+  "type": "mekanism:reaction",
+  "item_input": {
+    "item": "mekanism:supercharged_coil",
+    "count": 1
+  },
+  "fluid_input": {
+    "fluid": "minecraft:water",
+    "amount": 1000
+  },
+  "chemical_input": {
+    "chemical": "atomicadditions:niobium",
+    "amount": 1000
+  },
+  "duration": 200,
+  "item_output": {
+    "id": "atomicadditions:niobium_coil",
+    "count": 1
+  }
+}

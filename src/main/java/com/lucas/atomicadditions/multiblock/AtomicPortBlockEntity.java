@@ -10,7 +10,7 @@ import mekanism.api.IContentsListener;
 import mekanism.api.chemical.IChemicalHandler;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.capabilities.Capabilities;
-import mekanism.common.capabilities.energy.MachineEnergyContainer;
+import mekanism.common.capabilities.energy.VariableCapacityEnergyContainer;
 import mekanism.common.capabilities.holder.chemical.IChemicalTankHolder;
 import mekanism.common.capabilities.holder.energy.EnergyContainerHelper;
 import mekanism.common.capabilities.holder.energy.IEnergyContainerHolder;
@@ -30,7 +30,13 @@ import org.jetbrains.annotations.NotNull;
 public class AtomicPortBlockEntity
         extends AtomicCasingBlockEntity {
 
-    private MachineEnergyContainer<AtomicPortBlockEntity> energyContainer;
+    private VariableCapacityEnergyContainer energyContainer;
+
+    private long lastEnergyGameTime = Long.MIN_VALUE / 2;
+
+    public boolean isEnergized(long gameTime) {
+        return gameTime >= lastEnergyGameTime && gameTime - lastEnergyGameTime <= 20;
+    }
 
     private final Map<Direction, BlockCapabilityCache<IChemicalHandler, Direction>>
             chemicalCapabilityCaches =
@@ -64,8 +70,8 @@ public class AtomicPortBlockEntity
 
             builder.addContainer(
                     energyContainer =
-                            MachineEnergyContainer.input(
-                                    this,
+                            VariableCapacityEnergyContainer.input(
+                                    AtomicMultiblockData::maxEnergyPerFace,
                                     listener
                             )
             );
@@ -167,12 +173,14 @@ public class AtomicPortBlockEntity
 
                 long extracted =
                         energyContainer.extract(
-                                energy,
+                                Math.min(Math.min(energy, AtomicMultiblockData.maxEnergyPerFace()),
+                                        multiblock.energyContainer.getNeeded()),
                                 Action.EXECUTE,
                                 AutomationType.INTERNAL
                         );
 
                 if (extracted > 0L) {
+                    if (level != null) lastEnergyGameTime = level.getGameTime();
 
                     multiblock.energyContainer.insert(
                             extracted,

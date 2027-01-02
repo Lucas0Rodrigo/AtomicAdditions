@@ -1,0 +1,19 @@
+{
+  "name": "Germanium",
+  "category": "atomicadditions:gases",
+  "icon": "atomicadditions:advancement_icon[custom_model_data=2]",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Germanium gas is used in the AMR to make Tantalum."
+    },
+    {
+      "type": "atomicadditions:machine_recipe",
+      "title": "Recipe",
+      "caption": "Pressurized Reaction Chamber",
+      "missing": "Recipe unavailable",
+      "recipe": "prc/atomicadditions:germanium"
+    }
+  ]
+}

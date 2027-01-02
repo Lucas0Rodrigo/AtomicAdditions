@@ -4,6 +4,7 @@ import com.lucas.atomicadditions.advancement.AtomicAdvancements;
 import com.lucas.atomicadditions.chemical.*;
 import com.lucas.atomicadditions.item.ActivatedCrystalBakedModel;
 import com.lucas.atomicadditions.item.ActivatedCrystalItem;
+import com.lucas.atomicadditions.item.AtomicBlockItem;
 import com.lucas.atomicadditions.multiblock.*;
 import com.lucas.atomicadditions.recipes.AtomicActivatedCrystalRecipeInjector;
 import com.lucas.atomicadditions.recipes.AtomicRecipeSerializers;
@@ -26,7 +27,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
@@ -38,6 +41,7 @@ import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
@@ -108,6 +112,13 @@ public class AtomicAdditions {
                     AtomicAdditions::createCasingPort
             );
 
+    public static final DeferredHolder<Block, Block> NIOBIUM_COIL =
+            BLOCKS.register("niobium_coil", () -> new NiobiumCoilBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+                            .strength(3.5F, 6.0F).requiresCorrectToolForDrops()
+                            .sound(SoundType.METAL).noOcclusion()
+            ));
+
     public static final TileEntityTypeRegistryObject<AtomicCasingBlockEntity>
             ATOMIC_CASING_BLOCK_ENTITY =
             BLOCK_ENTITIES.mekBuilder(
@@ -127,20 +138,24 @@ public class AtomicAdditions {
     public static final DeferredHolder<Item, Item> CASING_ITEM =
             ITEMS.register(
                     "casing",
-                    () -> new BlockItem(
+                    () -> new AtomicBlockItem(
                             CASING.get(),
-                            new Item.Properties()
+                            new Item.Properties(), "casing"
                     )
             );
 
     public static final DeferredHolder<Item, Item> CASING_PORT_ITEM =
             ITEMS.register(
                     "casing_port",
-                    () -> new BlockItem(
+                    () -> new AtomicBlockItem(
                             CASING_PORT.get(),
-                            new Item.Properties()
+                            new Item.Properties(), "casing_port"
                     )
             );
+
+    public static final DeferredHolder<Item, Item> NIOBIUM_COIL_ITEM =
+            ITEMS.register("niobium_coil", () -> new AtomicBlockItem(
+                    NIOBIUM_COIL.get(), new Item.Properties().rarity(Rarity.EPIC), "niobium_coil"));
 
     public static final DeferredHolder<Item, Item> ACTIVATED_CRYSTAL =
             ITEMS.register(
@@ -185,6 +200,7 @@ public class AtomicAdditions {
             IEventBus modEventBus,
             ModContainer modContainer
     ) {
+        modContainer.registerConfig(ModConfig.Type.COMMON, AtomicConfig.SPEC);
         modEventBus.addListener(
                 this::commonSetup
         );
@@ -290,6 +306,8 @@ public class AtomicAdditions {
             event.accept(
                     CASING_PORT_ITEM.get()
             );
+
+            event.accept(NIOBIUM_COIL_ITEM.get());
         }
     }
 
@@ -322,6 +340,8 @@ public class AtomicAdditions {
         public static void registerAdditionalModels(
                 ModelEvent.RegisterAdditional event
         ) {
+            event.register(AtomicHeatModels.NIOBIUM);
+            event.register(AtomicHeatModels.MEKANISM);
             event.register(
                     ModelResourceLocation.standalone(
                             ResourceLocation.fromNamespaceAndPath(

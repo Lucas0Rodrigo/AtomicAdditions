@@ -49,7 +49,17 @@
   "advancements.atomicadditions.rhenium.desc": "Fuse Palladium and Copper in the AMR to produce Rhenium.",
   "advancements.atomicadditions.great_multiplication.title": "The Great Multiplication",
   "advancements.atomicadditions.great_multiplication.desc": "Join Rhenium with Activated Crystals and get twice the shards of the HCl path.",
+  "validation.atomicadditions.port_face": "AMR Ports must be placed on a face, away from the edges.",
+  "validation.atomicadditions.coil_center": "Each AMR coil must sit directly behind a port at the center of a face.",
   "book.atomicadditions.manual.name": "Atomic Manual",
   "book.atomicadditions.manual.landing": "Everything you need to know about atomic fusion, from the first gas to the great multiplication.",
-  "item.atomicadditions.advancement_icon": "Advancement Icon"
+  "item.atomicadditions.advancement_icon": "Advancement Icon",
+
+  "block.atomicadditions.niobium_coil": "Niobium Coil",
+  "advancements.atomicadditions.reduced_tariff.title": "Reduced Tariff",
+  "advancements.atomicadditions.reduced_tariff.desc": "Run the AMR with a powered Niobium Coil and pay less energy per recipe.",
+
+  "description.atomicadditions.casing": "Wall and frame of the Atomic Material Reprocessor (AMR), a 7x7x7 multiblock. The corners of each face can stay empty.",
+  "description.atomicadditions.casing_port": "Connects the AMR to the world. Sneak + right-click to switch between Input and Output. Input Ports take in energy and gas, and energy only enters through a Port that has a coil right behind it.",
+  "description.atomicadditions.niobium_coil": "Takes the place of a Supercharged Coil inside the AMR. While its Port is receiving energy, it reduces the energy each recipe costs (25% by default when every coil is Niobium)."
 }

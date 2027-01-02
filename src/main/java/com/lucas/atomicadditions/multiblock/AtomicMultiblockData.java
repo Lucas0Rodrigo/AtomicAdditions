@@ -1,11 +1,15 @@
 package com.lucas.atomicadditions.multiblock;
 
 import com.lucas.atomicadditions.advancement.AtomicAdvancements;
+import com.lucas.atomicadditions.AtomicAdditions;
+import com.lucas.atomicadditions.AtomicConfig;
 import com.lucas.atomicadditions.chemical.AtomicGases;
 import com.lucas.atomicadditions.recipes.AtomicAMRRecipe;
 import com.lucas.atomicadditions.recipes.AtomicRecipes;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 import mekanism.api.Action;
@@ -40,6 +44,12 @@ public class AtomicMultiblockData
     private static final long ENERGY_CAPACITY =
             80_000_000L;
 
+    /** Mekanism stores joules. Convert the FE limit using its configured rate. */
+    public static long maxEnergyPerFace() {
+        return mekanism.common.util.UnitDisplayUtils.EnergyUnit.FORGE_ENERGY
+                .convertFrom(32_000_000L) / 6;
+    }
+
     public int renderInput1Color = -1;
     public int renderInput2Color = -1;
 
@@ -53,6 +63,13 @@ public class AtomicMultiblockData
 
     public final Set<BlockPos> coils =
             new HashSet<>();
+
+    public final Set<BlockPos> energizedCoils = new HashSet<>();
+    public final Set<BlockPos> heatedCoils = new HashSet<>();
+    public final Map<BlockPos, Float> coilHeat = new HashMap<>();
+    public double coilHeatTime = Double.NaN;
+    private double energyMultiplier = 1.0D;
+    private boolean tariffAdvancementSent = false;
 
     @ContainerSync
     public final IChemicalTank inputTank1;
@@ -167,6 +184,26 @@ public class AtomicMultiblockData
         coils.add(pos);
     }
 
+    private void updateCoilState(Level world) {
+        energizedCoils.clear();
+        int niobiumEnergized = 0;
+        for (ValveData valve : valves) {
+            BlockPos coilPos = valve.location.relative(valve.side.getOpposite());
+            if (coils.contains(coilPos)
+                    && world.getBlockEntity(valve.location) instanceof AtomicPortBlockEntity port
+                    && port.isEnergized(world.getGameTime())) {
+                energizedCoils.add(coilPos);
+                if (world.getBlockState(coilPos).is(AtomicAdditions.NIOBIUM_COIL.get())) {
+                    niobiumEnergized++;
+                }
+            }
+        }
+        double reduction = coils.isEmpty() ? 0D
+                : AtomicConfig.niobiumReduction() * niobiumEnergized / coils.size();
+        energyMultiplier = Math.max(1D - AtomicConfig.MAX_NIOBIUM_REDUCTION_PERCENT / 100D,
+                1D - reduction);
+    }
+
     @Override
     protected void updateEjectors(
             Level world
@@ -208,6 +245,8 @@ public class AtomicMultiblockData
 
             formedAdvancementSent = false;
             operatingAdvancementSent = false;
+            tariffAdvancementSent = false;
+            heatedCoils.clear();
 
             updateRenderData();
 
@@ -232,6 +271,9 @@ public class AtomicMultiblockData
                     outputTank
             );
         }
+
+        updateCoilState(world);
+        heatedCoils.clear();
 
         ChemicalStack stack1 =
                 inputTank1.getStack();
@@ -281,7 +323,7 @@ public class AtomicMultiblockData
 
         double totalEnergyPerRecipe =
                 (double) recipe.getEnergyPerTick()
-                        * recipe.getDuration();
+                        * recipe.getDuration() * energyMultiplier;
 
         if (totalEnergyPerRecipe <= 0) {
             processProgress = 0;
@@ -292,7 +334,8 @@ public class AtomicMultiblockData
         }
 
         double processableByEnergy =
-                (double) energyContainer.getEnergy()
+                Math.min((double) energyContainer.getEnergy(),
+                        (double) maxEnergyPerFace() * energizedCoils.size())
                         / totalEnergyPerRecipe;
 
         double processableByInput1 =
@@ -373,6 +416,13 @@ public class AtomicMultiblockData
 
         lastProcessed =
                 actualProcessable;
+
+        heatedCoils.addAll(energizedCoils);
+        if (!tariffAdvancementSent && energyMultiplier < 1D) {
+            tariffAdvancementSent = true;
+            AtomicAdvancements.grantNear(world, getBounds().getCenter(),
+                    AtomicAdvancements.REDUCED_TARIFF);
+        }
 
         if (!operatingAdvancementSent) {
             operatingAdvancementSent = true;
@@ -612,6 +662,7 @@ public class AtomicMultiblockData
                 "amr_coils",
                 coilPositions
         );
+        tag.putLongArray("amr_heated_coils", heatedCoils.stream().mapToLong(BlockPos::asLong).toArray());
     }
 
     @Override
@@ -662,6 +713,10 @@ public class AtomicMultiblockData
                 );
 
         coils.clear();
+        heatedCoils.clear();
+        for (long packed : tag.getLongArray("amr_heated_coils")) {
+            heatedCoils.add(BlockPos.of(packed));
+        }
 
         for (long packedPosition :
                 tag.getLongArray(
@@ -713,9 +768,9 @@ public class AtomicMultiblockData
     }
 
     public double getScaledProgress() {
-        return Math.min(
+        return Math.max(0D, Math.min(
                 1,
                 processProgress
-        );
+        ));
     }
 }

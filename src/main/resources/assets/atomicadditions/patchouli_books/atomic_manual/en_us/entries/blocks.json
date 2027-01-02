@@ -5,13 +5,47 @@
   "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "The AMR is built from two blocks.$(br2)$(item)AMR Casing$() forms the walls and the frame.$(br2)$(item)AMR Port$() connects the machine to the world: it takes gas and energy in, and sends gas out."
+      "type": "patchouli:multiblock",
+      "name": "AMR Casing",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ],
+          [
+            "_"
+          ]
+        ],
+        "mapping": {
+          "0": "atomicadditions:casing"
+        }
+      },
+      "enable_visualize": false,
+      "text": "Forms the walls and frame of the AMR."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "atomicadditions:casing",
       "title": "AMR Casing"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "AMR Port",
+      "multiblock": {
+        "pattern": [
+          [
+            "0"
+          ],
+          [
+            "_"
+          ]
+        ],
+        "mapping": {
+          "0": "atomicadditions:casing_port"
+        }
+      },
+      "enable_visualize": false,
+      "text": "Receives gas and energy or sends gas out. It can replace glass on a face, away from the edges."
     },
     {
       "type": "patchouli:crafting",

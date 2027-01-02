@@ -5,12 +5,107 @@
   "sortnum": 2,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "O RMA é um cubo oco de 7x7x7.$(br2)Cada face tem formato arredondado: os cantos podem ficar vazios, a borda externa precisa ser $(item)Revestimento do RMA$(), e a área interna pode ser Revestimento ou $(item)Portas do RMA$()."
+      "type": "patchouli:multiblock",
+      "name": "Exemplo de §5AMR§r",
+      "multiblock": {
+        "pattern": [
+          [
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~",
+            "~~~~~~~"
+          ],
+          [
+            "__CCC__",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGGPGGC",
+            "CGGGGGC",
+            "_CGGGC_",
+            "__CCC__"
+          ],
+          [
+            "_CGGGC_",
+            "C     C",
+            "G     G",
+            "G  U  G",
+            "G     G",
+            "C     C",
+            "_CGGGC_"
+          ],
+          [
+            "CGGGGGC",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "CGGGGGC"
+          ],
+          [
+            "CGGPGGC",
+            "G  K  G",
+            "G     G",
+            "PL   MP",
+            "G     G",
+            "G  N  G",
+            "CGGPGGC"
+          ],
+          [
+            "CGGGGGC",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "G     G",
+            "CGGGGGC"
+          ],
+          [
+            "_CGGGC_",
+            "C     C",
+            "G     G",
+            "G  D  G",
+            "G     G",
+            "C     C",
+            "_CGGGC_"
+          ],
+          [
+            "__CCC__",
+            "_CGGGC_",
+            "CGGGGGC",
+            "CGG0GGC",
+            "CGGGGGC",
+            "_CGGGC_",
+            "__CCC__"
+          ]
+        ],
+        "mapping": {
+          "~": "ANY",
+          "0": "atomicadditions:casing_port",
+          "C": "atomicadditions:casing",
+          "P": "atomicadditions:casing_port",
+          "G": "mekanism:structural_glass",
+          "K": "mekanism:supercharged_coil[facing=east]",
+          "L": "mekanism:supercharged_coil[facing=south]",
+          "M": "mekanism:supercharged_coil[facing=north]",
+          "N": "mekanism:supercharged_coil[facing=west]",
+          "U": "mekanism:supercharged_coil[facing=down]",
+          "D": "mekanism:supercharged_coil[facing=up]"
+        },
+        "symmetrical": true
+      },
+      "enable_visualize": true
     },
     {
       "type": "patchouli:text",
-      "text": "O interior deve ficar vazio, exceto por $(item)Bobinas Supercarregadas$() do Mekanism.$(br2)Toda bobina precisa estar logo atrás de uma Porta. Uma bobina sem Porta atrás impede a estrutura de se formar."
+      "text": "O RMA é um cubo oco de 7x7x7.$(br2)Os cantos podem ficar vazios e a borda externa deve ser $(item)Revestimento do RMA$(). As $(item)Portas do RMA$() podem substituir o vidro nas faces, longe das bordas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "O interior deve ficar vazio, exceto pelas $(5)Bobinas Supercarregadas$() ou $(5)Bobinas de Nióbio$().$(br2)Cada bobina deve ficar diretamente atrás de uma Porta no centro de uma face. Use o botão de visualizar na página anterior para ver o exemplo no mundo."
     }
   ],
   "advancement": "atomicadditions:engineering"
