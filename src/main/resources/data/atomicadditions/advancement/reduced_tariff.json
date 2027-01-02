@@ -1,8 +1,10 @@
 {
   "display": {
     "icon": {
-      "item": "atomicadditions:advancement_icon",
-      "nbt": "{CustomModelData:13}"
+      "id": "atomicadditions:advancement_icon",
+      "components": {
+        "minecraft:custom_model_data": 13
+      }
     },
     "title": {
       "translate": "advancements.atomicadditions.reduced_tariff.title"
